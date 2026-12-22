@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+<meta name="google-adsense-account" content="ca-pub-4490818204529253" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4490818204529253" crossorigin="anonymous"></script>
+
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-N3BTEH4BPG"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-N3BTEH4BPG');</script>
     <meta charset="UTF-8" />
     <meta name="naver-site-verification" content="d410f9079a20259b68340eaa36a66805ad6a206b" />
@@ -82,7 +85,9 @@
     <link rel="manifest" href="/manifest.json" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" /></noscript>
 
     <script type="application/ld+json" id="structured-data">
       {
@@ -215,19 +220,20 @@
         var canonicalOrigin = 'https://finoracalc.tech';
         var pageUrl = new URL(window.location.pathname, canonicalOrigin);
         var language = new URLSearchParams(window.location.search).get('lang');
-        if (language) pageUrl.searchParams.set('lang', language);
         var url = pageUrl.toString();
+        var shareUrlObj = new URL(url);
+        if (language) shareUrlObj.searchParams.set('lang', language);
+        var shareUrl = shareUrlObj.toString();
         var canonicalLink = document.getElementById('canonical-link');
         var ogUrl = document.getElementById('og-url');
         var twitterUrl = document.getElementById('twitter-url');
 
         if (canonicalLink) canonicalLink.setAttribute('href', url);
-        if (ogUrl) ogUrl.setAttribute('content', url);
-        if (twitterUrl) twitterUrl.setAttribute('content', url);
+        if (ogUrl) ogUrl.setAttribute('content', shareUrl);
+        if (twitterUrl) twitterUrl.setAttribute('content', shareUrl);
       })();
     </script>
 
-    <script src="https://cdn.tailwindcss.com"></script>
     <script>
   window.addEventListener('click', function(event) {
     var link = event.target && event.target.closest ? event.target.closest('a[rel*="sponsored"], [data-affiliate-link]') : null;
@@ -317,7 +323,8 @@
     background: transparent;
   }
 </style>
-</head>
+  <link rel="stylesheet" href="/assets/tailwind-770675ef.css" />
+<style id="rsp-20261205">header .relative{min-width:0;flex:0 1 auto}header select{max-width:9.5rem;text-overflow:ellipsis}@media(max-width:400px){header select{max-width:8rem;padding-left:.75rem}header .container{padding-left:1rem;padding-right:1rem;gap:.5rem}header h1{font-size:1.5rem;line-height:2rem}}img,svg,video{max-width:100%}</style><script src="/meta-pixel.js" defer></script></head>
   <body class="bg-gray-100">
     <div id="root"></div>
     <script type="module" src="/index.tsx"></script>
@@ -369,11 +376,12 @@
             '<p class="safe-inline-adsterra__label">Sponsored resources</p>',
             '<h2 class="safe-inline-adsterra__title">Compare the next calculator step after you get the number</h2>',
             '<p class="safe-inline-adsterra__copy">Use these partner research paths after a calculation result. They stay below the tool area so the calculator stays usable first.</p>',
+            '<p class="safe-inline-adsterra__copy safe-inline-adsterra__disclosure">As an Amazon Associate I earn from qualifying purchases.</p>',
             '</div>',
             '<div class="safe-inline-adsterra__links">',
-            '<a class="safe-inline-adsterra__link" href="https://www.amazon.com/s?k=budget+planner&tag=withym-20" rel="sponsored noopener noreferrer nofollow" target="_blank" data-affiliate-link data-placement="finora_budget_planner">Budget planners <span>Open</span></a>',
-            '<a class="safe-inline-adsterra__link" href="https://www.amazon.com/s?k=financial+calculator&tag=withym-20" rel="sponsored noopener noreferrer nofollow" target="_blank" data-affiliate-link data-placement="finora_financial_calculator">Financial calculators <span>Open</span></a>',
-            '<a class="safe-inline-adsterra__link" href="https://www.amazon.com/s?k=retirement+planning+books&tag=withym-20" rel="sponsored noopener noreferrer nofollow" target="_blank" data-affiliate-link data-placement="finora_retirement_books">Retirement guides <span>Open</span></a>',
+            '<a class="safe-inline-adsterra__link" href="https://www.amazon.com/dp/B07HNWRLKQ?tag=gamebeatonlin-20" rel="sponsored noopener noreferrer nofollow" target="_blank" data-affiliate-link data-placement="finora_budget_planner">Budget planners <span>Open</span></a>',
+            '<a class="safe-inline-adsterra__link" href="https://www.amazon.com/dp/B0001EMLZW?tag=gamebeatonlin-20" rel="sponsored noopener noreferrer nofollow" target="_blank" data-affiliate-link data-placement="finora_financial_calculator">Financial calculators <span>Open</span></a>',
+            '<a class="safe-inline-adsterra__link" href="https://www.amazon.com/dp/140199539X?tag=gamebeatonlin-20" rel="sponsored noopener noreferrer nofollow" target="_blank" data-affiliate-link data-placement="finora_retirement_books">Retirement guides <span>Open</span></a>',
             '</div>',
             '</div>',
             '<div class="safe-inline-adsterra__slot"></div>'
@@ -401,3 +409,25 @@
     </script>
   </body>
 </html>
+<script data-empty-ad-hider="1">
+(function(){
+  function filled(el){
+    var f = el.querySelector('iframe');
+    if(!f) return false;
+    try {
+      var d = f.contentDocument;
+      if(!d || !d.body) return true;
+      var kids = Array.prototype.slice.call(d.body.querySelectorAll('*'));
+      return kids.some(function(k){ var r = k.getBoundingClientRect(); return r.width > 40 && r.height > 40; });
+    } catch(e){ return true; }
+  }
+  function sweep(){
+    Array.prototype.forEach.call(document.querySelectorAll('[aria-label="Advertisement"]'), function(el){
+      if(!filled(el)){ el.style.display = 'none'; }
+    });
+  }
+  if (document.readyState === 'complete') { setTimeout(sweep, 1200); }
+  else { window.addEventListener('load', function(){ setTimeout(sweep, 1200); }); }
+  setTimeout(sweep, 4500);
+})();
+</script>

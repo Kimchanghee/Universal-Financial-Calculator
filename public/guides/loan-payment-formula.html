@@ -1,67 +1,126 @@
-<!doctype html>
-<html lang="en">
-  <head>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-N3BTEH4BPG"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-N3BTEH4BPG');</script>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Loan Payment Formula | Monthly Payment Calculator</title>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <meta name="description" content="Calculate monthly loan or mortgage payments from loan amount, interest rate, and number of payments.">
-    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-    <link rel="canonical" href="https://finoracalc.tech/guides/loan-payment-formula.html">
-    <style>
-      body{margin:0;background:#fff7f7;color:#1f2937;font-family:Arial,Helvetica,sans-serif;line-height:1.6}
-      main{max-width:880px;margin:0 auto;padding:40px 20px}
-      a{color:#b91c1c} h1{color:#991b1b;line-height:1.2} h2{margin-top:32px;color:#111827}
-      code{background:#fff;border:1px solid #fecaca;border-radius:6px;padding:2px 6px}
-      .box{border:1px solid #fecaca;background:#fff;border-radius:8px;padding:18px;margin:18px 0}
-    </style>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Article",
-        "headline": "Loan Payment Formula",
-        "description": "How to calculate fixed monthly loan payments.",
-        "dateModified": "2026-04-29",
-        "mainEntityOfPage": "https://finoracalc.tech/guides/loan-payment-formula.html"
-      }
-    </script>
-    <script>
-  window.addEventListener('click', function(event) {
-    var link = event.target && event.target.closest ? event.target.closest('a[rel*="sponsored"], [data-affiliate-link]') : null;
-    if (!link || typeof window.gtag !== 'function') return;
-    window.gtag('event', 'affiliate_click', {
-      merchant: (link.textContent || '').trim().slice(0, 60) || 'partner',
-      placement: link.getAttribute('data-placement') || link.getAttribute('aria-label') || 'sponsored-link',
-      page_location: window.location.href
-    });
-  }, { capture: true });
-</script>
-</head>
-  <body>
-    <main>
-      <p><a href="/?calculator=loan&amp;lang=en">Open the loan calculator</a></p>
-      <h1>Loan Payment Formula</h1>
-      <p>A fixed-payment loan uses loan amount, periodic interest rate, and number of payments to estimate the monthly payment.</p>
-      <section class="box">
-        <h2>Core formula</h2>
-        <p><code>Payment = P * r * (1 + r)^n / ((1 + r)^n - 1)</code></p>
-        <p><strong>P</strong> is loan principal, <strong>r</strong> is monthly interest rate, and <strong>n</strong> is total number of payments.</p>
-      </section>
-      <h2>Answer summary</h2>
-      <p>Use the calculator to compare monthly payment, total repayment, and total interest as the term or rate changes.</p>
-      <p>Related: <a href="/guides/roi-formula.html">ROI formula</a>, <a href="/guides/inflation-purchasing-power.html">inflation guide</a>.</p>
-      <section class="box">
-        <h2>Quick worksheet before using the calculator</h2>
-        <p>Use this short worksheet to keep the page useful before you open the live calculator. Enter a rough amount, a rate or percentage, and a time period, then use the button as a deliberate step into the calculator rather than clicking away to an unrelated destination.</p>
-        <form action="/" method="get">
-          <label>Amount <input name="amount" inputmode="decimal" placeholder="10000" style="display:block;width:100%;box-sizing:border-box;margin:6px 0 12px;padding:10px;border:1px solid #fecaca;border-radius:6px"></label>
-          <label>Rate or percentage <input name="rate" inputmode="decimal" placeholder="5" style="display:block;width:100%;box-sizing:border-box;margin:6px 0 12px;padding:10px;border:1px solid #fecaca;border-radius:6px"></label>
-          <label>Years or periods <input name="periods" inputmode="decimal" placeholder="10" style="display:block;width:100%;box-sizing:border-box;margin:6px 0 12px;padding:10px;border:1px solid #fecaca;border-radius:6px"></label>
-          <button type="submit" style="border:0;border-radius:6px;background:#b91c1c;color:white;padding:10px 14px;font-weight:bold">Open the live calculator with these notes</button>
-        </form>
-        <p>Before relying on a result, compare at least two scenarios: conservative, expected, and optimistic. For financial planning, the calculator is a planning aid, not tax, lending, or investment advice.</p>
-      </section>
-    </main>
-  </body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Loan payment formula: the monthly payment, and what it hides | Finora</title>
+<meta name="description" content="The amortisation formula behind every mortgage calculator, a full payment schedule for a 30-year loan, and the difference between payment, interest and total cost."/>
+<meta name="robots" content="index, follow, max-image-preview:large"/>
+<meta name="google-adsense-account" content="ca-pub-4490818204529253"/>
+<link rel="canonical" href="https://finoracalc.tech/guides/loan-payment-formula"/>
+<meta property="og:type" content="article"/><meta property="og:title" content="Loan payment formula: the monthly payment, and what it hides"/>
+<meta property="og:description" content="The amortisation formula behind every mortgage calculator, a full payment schedule for a 30-year loan, and the difference between payment, interest and total cost."/>
+<meta property="og:url" content="https://finoracalc.tech/guides/loan-payment-formula"/><meta property="og:site_name" content="Finora"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Loan payment formula: the monthly payment, and what it hides", "description": "The amortisation formula behind every mortgage calculator, a full payment schedule for a 30-year loan, and the difference between payment, interest and total cost.", "inLanguage": "en", "author": {"@type": "Organization", "name": "Finora"}, "publisher": {"@type": "Organization", "name": "Finora"}, "datePublished": "2026-12-09", "dateModified": "2026-12-09", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://finoracalc.tech/guides/loan-payment-formula"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Finora calculators", "item": "https://finoracalc.tech/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://finoracalc.tech/guides/"}, {"@type": "ListItem", "position": 3, "name": "Loan payment formula: the monthly payment, and what it hides", "item": "https://finoracalc.tech/guides/loan-payment-formula"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4490818204529253" crossorigin="anonymous"></script>
+<style id="fg-20261209">
+body{margin:0;background:#fff;color:#111827;font-family:system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif;line-height:1.75}
+.fg{max-width:46rem;margin:0 auto;padding:2.5rem 1.15rem 4rem}
+.fg nav.top{font-size:.9rem;color:#6b7280;margin-bottom:1.2rem}
+.fg h1{font-size:2rem;line-height:1.25;margin:0 0 .6rem;color:#111}
+.fg h2{font-size:1.32rem;margin:2.2rem 0 .7rem;color:#b91c1c;line-height:1.35}
+.fg h3{font-size:1.06rem;margin:1.5rem 0 .45rem;color:#111}
+.fg p{margin:0 0 1rem}
+.fg ul,.fg ol{margin:0 0 1rem 1.25rem;padding:0}
+.fg li{margin-bottom:.4rem}
+.fg a{color:#b91c1c}
+.fg code{background:#fef2f2;border:1px solid #fecaca;border-radius:4px;padding:.1rem .35rem;font-size:.93em;color:#7f1d1d}
+.fg pre{background:#fff7f7;border:1px solid #fecaca;border-radius:8px;padding:1rem;overflow-x:auto;margin:0 0 1.2rem}
+.fg pre code{background:none;border:0;padding:0;color:#3f1d1d;font-size:.9rem}
+.fg table{width:100%;border-collapse:collapse;margin:0 0 1.3rem;font-size:.95rem}
+.fg th,.fg td{border:1px solid #e5e7eb;padding:.5rem .65rem;text-align:left;vertical-align:top}
+.fg th{background:#fef2f2;color:#111}
+.fg blockquote{border-left:3px solid #b91c1c;background:#fff7f7;padding:.7rem 1rem;margin:0 0 1.2rem}
+.fg .cta{display:inline-block;margin:0 0 1.4rem;padding:.6rem 1rem;border-radius:8px;background:#b91c1c;color:#fff;text-decoration:none;font-weight:700}
+.fg .meta{color:#6b7280;font-size:.88rem;margin-bottom:1.5rem}
+.fg .fig{margin:0 0 1.4rem;border:1px solid #f3f4f6;border-radius:10px;padding:.6rem}
+.fg figcaption{font-size:.82rem;color:#6b7280;text-align:center;margin-top:.35rem}
+.fg .rel{margin-top:2.5rem;border-top:1px solid #e5e7eb;padding-top:1.2rem}
+.fg .rel h2{font-size:1.1rem;margin-top:0}
+.fg footer{margin-top:2.5rem;border-top:1px solid #e5e7eb;padding-top:1rem;font-size:.88rem;color:#6b7280}
+.fg footer a{color:#6b7280;margin-right:.7rem}
+@media(max-width:640px){.fg h1{font-size:1.55rem}.fg h2{font-size:1.18rem}.fg table{display:block;overflow-x:auto}}
+</style>
+<script src="/meta-pixel.js" defer></script></head><body>
+<div class="fg">
+<nav class="top"><a href="/">Finora</a> › <a href="/guides/">Guides</a> › Loan payment formula: the monthly payment, and what it hides</nav>
+<h1>Loan payment formula: the monthly payment, and what it hides</h1>
+<p class="meta">Updated 2026-12-09 · Finora</p>
+<a class="cta" href="/?calculator=loan&lang=en">Open the calculator →</a>
+<p>A loan payment is the only number most borrowers check, and it is the least informative number in the contract. The monthly payment tells you what fits in your budget; the interest total tells you what the loan costs. The formula connects them, and the gap between a 15-year and a 30-year term is where most of the money is decided.</p>
+
+<h2>The amortisation formula</h2>
+<pre><code>M = P × i / (1 − (1 + i)^(−n))
+
+M = monthly payment       P = principal borrowed
+i = monthly rate (annual rate ÷ 12)
+n = number of payments</code></pre>
+<p>The formula assumes fixed rate, equal payments and interest charged on the outstanding balance each period. Every standard mortgage or auto loan works this way.</p>
+
+<h2>Worked example: $300,000 at 6% over 30 years</h2>
+<pre><code>i = 0.06 / 12 = 0.005
+n = 360
+M = 300,000 × 0.005 / (1 − 1.005^(-360)) = $1,798.65</code></pre>
+<table>
+<thead><tr><th>Line</th><th>Amount</th></tr></thead>
+<tbody>
+<tr><td>Monthly payment</td><td>$1,798.65</td></tr>
+<tr><td>Total paid over 30 years</td><td>$647,514</td></tr>
+<tr><td>Total interest</td><td>$347,514</td></tr>
+<tr><td>Interest as a share of principal</td><td>115.8%</td></tr>
+</tbody></table>
+<p>The borrower pays more in interest than the amount borrowed, which is not a trick — it is what 6% over 30 years costs.</p>
+
+<h2>Same loan, three terms</h2>
+<table>
+<thead><tr><th>Term</th><th>Monthly payment</th><th>Total interest</th><th>Interest saved vs 30 years</th></tr></thead>
+<tbody>
+<tr><td>15 years</td><td>$2,531.57</td><td>$155,682</td><td>$191,832</td></tr>
+<tr><td>20 years</td><td>$2,149.29</td><td>$215,830</td><td>$131,684</td></tr>
+<tr><td>30 years</td><td>$1,798.65</td><td>$347,514</td><td>—</td></tr>
+</tbody></table>
+<p>Shortening from 30 to 15 years raises the payment by 41% and cuts the interest by 55%. Whether that trade is worth it depends on what else the money would do — if the alternative earns less than 6% after tax, paying down faster wins.</p>
+
+<h2>Inside the payment: where the money goes</h2>
+<p>Early payments are mostly interest, late payments are mostly principal. On the 30-year loan:</p>
+<table>
+<thead><tr><th>Payment number</th><th>Interest</th><th>Principal</th><th>Balance after</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>$1,500.00</td><td>$298.65</td><td>$299,701.35</td></tr>
+<tr><td>120 (year 10)</td><td>$1,198.00</td><td>$600.65</td><td>$250,858</td></tr>
+<tr><td>240 (year 20)</td><td>$804.00</td><td>$994.65</td><td>$157,382</td></tr>
+<tr><td>360 (year 30)</td><td>$8.97</td><td>$1,789.68</td><td>$0</td></tr>
+</tbody></table>
+<p>This is why extra payments early are worth far more than the same amount later: at payment 12 a $1,000 extra payment removes $1,000 of principal that would have accrued 6% for 29 more years.</p>
+
+<h2>What the formula leaves out</h2>
+<ul>
+<li><strong>Insurance, taxes and fees.</strong> Escrowed property tax and insurance are added to the payment but do not amortise.</li>
+<li><strong>Variable rates.</strong> An adjustable-rate loan re-amortises when the rate resets; the formula holds only until then.</li>
+<li><strong>Prepayment penalties.</strong> Some loans charge for paying early, which changes the economics of every extra payment.</li>
+<li><strong>Inflation.</strong> A fixed payment of $1,798 in year 30 buys much less than in year 1, which is one reason long fixed-rate loans are popular. See <a href="/guides/inflation-purchasing-power">purchasing power</a>.</li>
+</ul>
+
+<h2>Checking a quote in one minute</h2>
+<ol>
+<li>Confirm the rate is annual, nominal, and that the payment frequency matches the compounding.</li>
+<li>Multiply the payment by the number of payments; subtract the principal — that is the interest, before fees.</li>
+<li>Compare the total interest, not the payment, across offers of different terms.</li>
+<li>Ask what happens to the payment if the rate resets, and whether extra payments are penalty-free.</li>
+</ol>
+
+<h2>FAQ</h2>
+<h3>Why is the monthly payment higher than principal ÷ months?</h3>
+<p>Because part of each payment is interest. Principal ÷ months would repay the balance with no interest at all; the amortisation formula adds the interest and spreads it evenly.</p>
+<h3>Does paying half the payment twice a month help?</h3>
+<p>Only if the lender applies it as a full payment immediately. Biweekly schedules help because they produce 13 payments a year, not because of the timing itself.</p>
+<h3>What is a good debt-to-income ratio for a mortgage?</h3>
+<p>Many lenders accept total debt payments up to 36–43% of gross monthly income, with the mortgage itself around 28%. These are lender guidelines, not a measure of what is comfortable.</p>
+<h3>Is the APR the same as the interest rate?</h3>
+<p>No. APR includes fees and points, so it is the better number for comparing offers with different cost structures.</p>
+<p>Change the principal, rate and term in the <a href="/?calculator=loan&amp;lang=en">loan calculator</a> to see how the payment and the total interest move together.</p>
+
+<nav class="rel"><h2>Related guides</h2><ul><li><a href="/guides/compound-interest-formula">Compound interest formula with a growth chart</a></li><li><a href="/guides/roi-formula">ROI formula: cost, gain and the percentage in between</a></li><li><a href="/guides/inflation-purchasing-power">Inflation and purchasing power over time</a></li><li><a href="/guides/retirement-savings-goal">Retirement savings goal: how much you need and how much to save</a></li><li><a href="/guides/savings-goal-planning">Savings goal formula: monthly amount, deadline and reality</a></li></ul>
+<p><a href="/guides/">All formula guides</a> · <a href="/">All calculators</a></p></nav>
+<footer><a href="/">Calculators</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a><a href="/terms/">Terms</a>
+<p>Finora gives educational estimates only. It is not financial, tax, legal or investment advice.</p></footer>
+</div>
+</body></html>

@@ -1,84 +1,125 @@
-<!doctype html>
-<html lang="en">
-  <head>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-N3BTEH4BPG"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-N3BTEH4BPG');</script>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Compound Interest Formula | Future Value Calculator</title>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <meta name="description" content="Direct compound interest formula with principal, rate, compounding frequency, time, and recurring deposits.">
-    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-    <link rel="canonical" href="https://finoracalc.tech/guides/compound-interest-formula.html">
-    <style>
-      body{margin:0;background:#fff7f7;color:#1f2937;font-family:Arial,Helvetica,sans-serif;line-height:1.6}
-      main{max-width:880px;margin:0 auto;padding:40px 20px}
-      a{color:#b91c1c} h1{color:#991b1b;line-height:1.2} h2{margin-top:32px;color:#111827}
-      code{background:#fff;border:1px solid #fecaca;border-radius:6px;padding:2px 6px}
-      .box{border:1px solid #fecaca;background:#fff;border-radius:8px;padding:18px;margin:18px 0}
-    </style>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "Article",
-            "headline": "Compound Interest Formula",
-            "description": "How to calculate future value with compound interest.",
-            "dateModified": "2026-04-29",
-            "mainEntityOfPage": "https://finoracalc.tech/guides/compound-interest-formula.html"
-          },
-          {
-            "@type": "FAQPage",
-            "mainEntity": [
-              {
-                "@type": "Question",
-                "name": "What is the compound interest formula?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Future value equals principal multiplied by one plus the periodic rate raised to the number of compounding periods."
-                }
-              }
-            ]
-          }
-        ]
-      }
-    </script>
-    <script>
-  window.addEventListener('click', function(event) {
-    var link = event.target && event.target.closest ? event.target.closest('a[rel*="sponsored"], [data-affiliate-link]') : null;
-    if (!link || typeof window.gtag !== 'function') return;
-    window.gtag('event', 'affiliate_click', {
-      merchant: (link.textContent || '').trim().slice(0, 60) || 'partner',
-      placement: link.getAttribute('data-placement') || link.getAttribute('aria-label') || 'sponsored-link',
-      page_location: window.location.href
-    });
-  }, { capture: true });
-</script>
-</head>
-  <body>
-    <main>
-      <p><a href="/?calculator=compound-interest&amp;lang=en">Open the compound interest calculator</a></p>
-      <h1>Compound Interest Formula</h1>
-      <p>Compound interest grows by adding earned interest back into the balance, so future interest is calculated on a larger amount.</p>
-      <section class="box">
-        <h2>Core formula</h2>
-        <p><code>FV = P * (1 + r / n) ^ (n * t)</code></p>
-        <p><strong>P</strong> is principal, <strong>r</strong> is annual rate, <strong>n</strong> is compounding periods per year, and <strong>t</strong> is years.</p>
-      </section>
-      <h2>Answer summary</h2>
-      <p>Use Finora when you need principal, annual rate, time, compounding frequency, and monthly deposits in one browser calculator.</p>
-      <p>Related: <a href="/guides/roi-formula.html">ROI formula</a>, <a href="/guides/retirement-savings-goal.html">retirement savings goal</a>.</p>
-      <section class="box">
-        <h2>Quick worksheet before using the calculator</h2>
-        <p>Use this short worksheet to keep the page useful before you open the live calculator. Enter a rough amount, a rate or percentage, and a time period, then use the button as a deliberate step into the calculator rather than clicking away to an unrelated destination.</p>
-        <form action="/" method="get">
-          <label>Amount <input name="amount" inputmode="decimal" placeholder="10000" style="display:block;width:100%;box-sizing:border-box;margin:6px 0 12px;padding:10px;border:1px solid #fecaca;border-radius:6px"></label>
-          <label>Rate or percentage <input name="rate" inputmode="decimal" placeholder="5" style="display:block;width:100%;box-sizing:border-box;margin:6px 0 12px;padding:10px;border:1px solid #fecaca;border-radius:6px"></label>
-          <label>Years or periods <input name="periods" inputmode="decimal" placeholder="10" style="display:block;width:100%;box-sizing:border-box;margin:6px 0 12px;padding:10px;border:1px solid #fecaca;border-radius:6px"></label>
-          <button type="submit" style="border:0;border-radius:6px;background:#b91c1c;color:white;padding:10px 14px;font-weight:bold">Open the live calculator with these notes</button>
-        </form>
-        <p>Before relying on a result, compare at least two scenarios: conservative, expected, and optimistic. For financial planning, the calculator is a planning aid, not tax, lending, or investment advice.</p>
-      </section>
-    </main>
-  </body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Compound interest formula with a growth chart | Finora</title>
+<meta name="description" content="A = P(1 + r/n)^(nt) explained with monthly deposits, a 30-year growth chart, doubling time and the cases where compounding is not the whole story."/>
+<meta name="robots" content="index, follow, max-image-preview:large"/>
+<meta name="google-adsense-account" content="ca-pub-4490818204529253"/>
+<link rel="canonical" href="https://finoracalc.tech/guides/compound-interest-formula"/>
+<meta property="og:type" content="article"/><meta property="og:title" content="Compound interest formula with a growth chart"/>
+<meta property="og:description" content="A = P(1 + r/n)^(nt) explained with monthly deposits, a 30-year growth chart, doubling time and the cases where compounding is not the whole story."/>
+<meta property="og:url" content="https://finoracalc.tech/guides/compound-interest-formula"/><meta property="og:site_name" content="Finora"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Compound interest formula with a growth chart", "description": "A = P(1 + r/n)^(nt) explained with monthly deposits, a 30-year growth chart, doubling time and the cases where compounding is not the whole story.", "inLanguage": "en", "author": {"@type": "Organization", "name": "Finora"}, "publisher": {"@type": "Organization", "name": "Finora"}, "datePublished": "2026-12-09", "dateModified": "2026-12-09", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://finoracalc.tech/guides/compound-interest-formula"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Finora calculators", "item": "https://finoracalc.tech/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://finoracalc.tech/guides/"}, {"@type": "ListItem", "position": 3, "name": "Compound interest formula with a growth chart", "item": "https://finoracalc.tech/guides/compound-interest-formula"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4490818204529253" crossorigin="anonymous"></script>
+<style id="fg-20261209">
+body{margin:0;background:#fff;color:#111827;font-family:system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif;line-height:1.75}
+.fg{max-width:46rem;margin:0 auto;padding:2.5rem 1.15rem 4rem}
+.fg nav.top{font-size:.9rem;color:#6b7280;margin-bottom:1.2rem}
+.fg h1{font-size:2rem;line-height:1.25;margin:0 0 .6rem;color:#111}
+.fg h2{font-size:1.32rem;margin:2.2rem 0 .7rem;color:#b91c1c;line-height:1.35}
+.fg h3{font-size:1.06rem;margin:1.5rem 0 .45rem;color:#111}
+.fg p{margin:0 0 1rem}
+.fg ul,.fg ol{margin:0 0 1rem 1.25rem;padding:0}
+.fg li{margin-bottom:.4rem}
+.fg a{color:#b91c1c}
+.fg code{background:#fef2f2;border:1px solid #fecaca;border-radius:4px;padding:.1rem .35rem;font-size:.93em;color:#7f1d1d}
+.fg pre{background:#fff7f7;border:1px solid #fecaca;border-radius:8px;padding:1rem;overflow-x:auto;margin:0 0 1.2rem}
+.fg pre code{background:none;border:0;padding:0;color:#3f1d1d;font-size:.9rem}
+.fg table{width:100%;border-collapse:collapse;margin:0 0 1.3rem;font-size:.95rem}
+.fg th,.fg td{border:1px solid #e5e7eb;padding:.5rem .65rem;text-align:left;vertical-align:top}
+.fg th{background:#fef2f2;color:#111}
+.fg blockquote{border-left:3px solid #b91c1c;background:#fff7f7;padding:.7rem 1rem;margin:0 0 1.2rem}
+.fg .cta{display:inline-block;margin:0 0 1.4rem;padding:.6rem 1rem;border-radius:8px;background:#b91c1c;color:#fff;text-decoration:none;font-weight:700}
+.fg .meta{color:#6b7280;font-size:.88rem;margin-bottom:1.5rem}
+.fg .fig{margin:0 0 1.4rem;border:1px solid #f3f4f6;border-radius:10px;padding:.6rem}
+.fg figcaption{font-size:.82rem;color:#6b7280;text-align:center;margin-top:.35rem}
+.fg .rel{margin-top:2.5rem;border-top:1px solid #e5e7eb;padding-top:1.2rem}
+.fg .rel h2{font-size:1.1rem;margin-top:0}
+.fg footer{margin-top:2.5rem;border-top:1px solid #e5e7eb;padding-top:1rem;font-size:.88rem;color:#6b7280}
+.fg footer a{color:#6b7280;margin-right:.7rem}
+@media(max-width:640px){.fg h1{font-size:1.55rem}.fg h2{font-size:1.18rem}.fg table{display:block;overflow-x:auto}}
+</style>
+<script src="/meta-pixel.js" defer></script></head><body>
+<div class="fg">
+<nav class="top"><a href="/">Finora</a> › <a href="/guides/">Guides</a> › Compound interest formula with a growth chart</nav>
+<h1>Compound interest formula with a growth chart</h1>
+<p class="meta">Updated 2026-12-09 · Finora</p>
+<a class="cta" href="/?calculator=compound&lang=en">Open the calculator →</a>
+<p>Compound interest is the only formula in personal finance that rewards doing nothing. It is also the one most often quoted and least often checked, because the difference between "8% a year" and "8% a year compounded monthly" is small in year one and enormous in year thirty.</p>
+
+<h2>The formula</h2>
+<pre><code>A = P × (1 + r/n)^(n·t)
+
+A = final amount      P = principal
+r = annual rate       n = compounds per year
+t = years</code></pre>
+<p>With monthly compounding, <em>n</em> = 12 and the periodic rate is r/12. With continuous compounding the formula becomes <code>A = P × e^(r·t)</code>. The difference between the two is small — at 8% over 30 years, monthly compounding and continuous compounding differ by about 0.2%.</p>
+
+<h2>Worked example: $10,000 for 30 years at 7%</h2>
+<table>
+<thead><tr><th>Compounding</th><th>Formula</th><th>Final amount</th><th>Interest earned</th></tr></thead>
+<tbody>
+<tr><td>Annually</td><td>10,000 × 1.07<sup>30</sup></td><td>$76,123</td><td>$66,123</td></tr>
+<tr><td>Monthly</td><td>10,000 × (1 + 0.07/12)<sup>360</sup></td><td>$81,165</td><td>$71,165</td></tr>
+<tr><td>Daily</td><td>10,000 × (1 + 0.07/365)<sup>10,950</sup></td><td>$81,647</td><td>$71,647</td></tr>
+</tbody></table>
+<p>Monthly versus annual is a 6.6% difference on the final balance, and the gap grows with the rate and the horizon. This is why the compounding frequency belongs in the comparison, not in the fine print.</p>
+
+<figure class="fig">
+<svg viewBox="0 0 520 220" width="100%" height="auto" role="img" aria-label="Growth of 10,000 dollars at 7% over 30 years: principal stays flat, balance compounds">
+<title>Compound growth, 10,000 at 7% for 30 years</title>
+<rect x="0" y="0" width="520" height="220" fill="#fff"/>
+<line x1="46" y1="180" x2="500" y2="180" stroke="#d1d5db"/>
+<line x1="46" y1="20" x2="46" y2="180" stroke="#d1d5db"/>
+<polyline fill="none" stroke="#b91c1c" stroke-width="2.5" points="46,180 106,172 166,161 226,146 286,126 346,100 406,67 466,32 500,21"/>
+<polyline fill="none" stroke="#9ca3af" stroke-width="2" stroke-dasharray="5 4" points="46,180 500,180"/>
+<circle cx="466" cy="32" r="3.5" fill="#b91c1c"/>
+<text x="410" y="24" font-size="11" fill="#b91c1c">$81,165</text>
+<text x="70" y="196" font-size="10" fill="#6b7280">0y</text>
+<text x="240" y="196" font-size="10" fill="#6b7280">15y</text>
+<text x="455" y="196" font-size="10" fill="#6b7280">30y</text>
+<text x="52" y="176" font-size="10" fill="#9ca3af">$10,000 principal</text>
+</svg>
+<figcaption>$10,000 at 7% compounded monthly for 30 years. The dashed line is the principal — the curve is interest earned on interest.</figcaption>
+</figure>
+
+<h2>Adding monthly deposits</h2>
+<p>Most real accounts also receive contributions. For a deposit <em>d</em> made at the end of each month:</p>
+<pre><code>A = P(1 + i)^m + d × ((1 + i)^m − 1) / i
+i = r/12, m = months</code></pre>
+<p>$10,000 plus $200 a month at 7% for 30 years: the lump sum grows to $81,165 and the deposits add about $243,000, for roughly $324,000 in total. Of that, about $72,000 is money paid in and the rest is growth.</p>
+
+<h2>Doubling time</h2>
+<p>The rule of 72 estimates doubling time as 72 ÷ rate. At 7% that is 10.3 years; the exact figure is log(2)/log(1.07) = 10.24 years. Over 30 years that is just under three doublings, which is why the final number is roughly eight times the start — 2³.</p>
+
+<h2>Where the formula stops being true</h2>
+<ul>
+<li><strong>Rates change.</strong> A savings account at 4% today may pay 2% next year. The formula assumes a constant rate.</li>
+<li><strong>Taxes.</strong> Interest is usually taxed as it accrues, which reduces the effective rate. Growth inside a tax-advantaged account compounds on the full amount.</li>
+<li><strong>Fees.</strong> A 1% annual fee on a 7% return cuts the 30-year result by roughly 25%, because it compounds against you.</li>
+<li><strong>Inflation.</strong> A nominal balance that triples while prices double has grown in real terms, but less than it looks. See <a href="/guides/inflation-purchasing-power">purchasing power</a>.</li>
+<li><strong>Sequence of returns.</strong> In retirement, the order of good and bad years matters as much as the average. The formula has no order.</li>
+</ul>
+
+<h2>Using it in the other direction</h2>
+<p>Rearranged, the same equation answers "how long until I reach a target":</p>
+<pre><code>t = log(A/P) / (n × log(1 + r/n))</code></pre>
+<p>To turn $10,000 into $50,000 at 7% monthly compounding: t = log(5) / (12 × log(1 + 0.005833)) ≈ 23.1 years.</p>
+
+<h2>FAQ</h2>
+<h3>Is compound interest the same as APY?</h3>
+<p>APY wraps the compounding into one annual number: (1 + r/n)<sup>n</sup> − 1. A 7% nominal rate compounded monthly is a 7.23% APY. Compare products on APY, not on the nominal rate.</p>
+<h3>Does more frequent compounding always win?</h3>
+<p>Yes, but with diminishing returns: daily beats monthly by a few tenths of a percent per year. The frequency matters much less than the rate and the time.</p>
+<h3>What about negative rates or losses?</h3>
+<p>The same formula with a negative r produces decay. A 20% loss needs a 25% gain to recover, because the base is smaller — the asymmetry is the reason "average return" overstates what an investor keeps.</p>
+<h3>Why is my bank's number slightly different?</h3>
+<p>Day-count conventions: some accounts accrue daily on the actual balance including deposits, which is not the same as monthly compounding on a fixed principal.</p>
+<p>Run your own principal, rate and horizon in the <a href="/?calculator=compound&amp;lang=en">compound interest calculator</a> — it applies the monthly formula above and shows the balance year by year.</p>
+
+<nav class="rel"><h2>Related guides</h2><ul><li><a href="/guides/roi-formula">ROI formula: cost, gain and the percentage in between</a></li><li><a href="/guides/loan-payment-formula">Loan payment formula: the monthly payment, and what it hides</a></li><li><a href="/guides/inflation-purchasing-power">Inflation and purchasing power over time</a></li><li><a href="/guides/retirement-savings-goal">Retirement savings goal: how much you need and how much to save</a></li><li><a href="/guides/savings-goal-planning">Savings goal formula: monthly amount, deadline and reality</a></li></ul>
+<p><a href="/guides/">All formula guides</a> · <a href="/">All calculators</a></p></nav>
+<footer><a href="/">Calculators</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a><a href="/terms/">Terms</a>
+<p>Finora gives educational estimates only. It is not financial, tax, legal or investment advice.</p></footer>
+</div>
+</body></html>

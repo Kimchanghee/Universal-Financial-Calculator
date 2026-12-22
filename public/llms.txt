@@ -15,7 +15,7 @@
 - [Tip calculator](https://finoracalc.tech/tip/): tip, total and per-person amount
 - [Break-even calculator](https://finoracalc.tech/break-even/): break-even units and revenue
 - [About](https://finoracalc.tech/about/), [Privacy](https://finoracalc.tech/privacy/), [Contact](https://finoracalc.tech/contact/)
-- Guides: [compound interest formula](https://finoracalc.tech/guides/compound-interest-formula.html), [ROI formula](https://finoracalc.tech/guides/roi-formula.html), [loan payment formula](https://finoracalc.tech/guides/loan-payment-formula.html), [retirement savings goal](https://finoracalc.tech/guides/retirement-savings-goal.html), [inflation and purchasing power](https://finoracalc.tech/guides/inflation-purchasing-power.html)
+- Guides: [compound interest formula](https://finoracalc.tech/guides/compound-interest-formula), [ROI formula](https://finoracalc.tech/guides/roi-formula), [loan payment formula](https://finoracalc.tech/guides/loan-payment-formula), [retirement savings goal](https://finoracalc.tech/guides/retirement-savings-goal), [inflation and purchasing power](https://finoracalc.tech/guides/inflation-purchasing-power)
 
 ## Data policy
 

@@ -1,0 +1,112 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Tip and split maths that survives a large table | Finora</title>
+<meta name="description" content="Tip percentages on the pre-tax or post-tax amount, splitting with unequal shares, rounding rules and the service-charge trap."/>
+<meta name="robots" content="index, follow, max-image-preview:large"/>
+<meta name="google-adsense-account" content="ca-pub-4490818204529253"/>
+<link rel="canonical" href="https://finoracalc.tech/guides/tip-and-split"/>
+<meta property="og:type" content="article"/><meta property="og:title" content="Tip and split maths that survives a large table"/>
+<meta property="og:description" content="Tip percentages on the pre-tax or post-tax amount, splitting with unequal shares, rounding rules and the service-charge trap."/>
+<meta property="og:url" content="https://finoracalc.tech/guides/tip-and-split"/><meta property="og:site_name" content="Finora"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Tip and split maths that survives a large table", "description": "Tip percentages on the pre-tax or post-tax amount, splitting with unequal shares, rounding rules and the service-charge trap.", "inLanguage": "en", "author": {"@type": "Organization", "name": "Finora"}, "publisher": {"@type": "Organization", "name": "Finora"}, "datePublished": "2026-12-09", "dateModified": "2026-12-09", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://finoracalc.tech/guides/tip-and-split"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Finora calculators", "item": "https://finoracalc.tech/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://finoracalc.tech/guides/"}, {"@type": "ListItem", "position": 3, "name": "Tip and split maths that survives a large table", "item": "https://finoracalc.tech/guides/tip-and-split"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4490818204529253" crossorigin="anonymous"></script>
+<style id="fg-20261209">
+body{margin:0;background:#fff;color:#111827;font-family:system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif;line-height:1.75}
+.fg{max-width:46rem;margin:0 auto;padding:2.5rem 1.15rem 4rem}
+.fg nav.top{font-size:.9rem;color:#6b7280;margin-bottom:1.2rem}
+.fg h1{font-size:2rem;line-height:1.25;margin:0 0 .6rem;color:#111}
+.fg h2{font-size:1.32rem;margin:2.2rem 0 .7rem;color:#b91c1c;line-height:1.35}
+.fg h3{font-size:1.06rem;margin:1.5rem 0 .45rem;color:#111}
+.fg p{margin:0 0 1rem}
+.fg ul,.fg ol{margin:0 0 1rem 1.25rem;padding:0}
+.fg li{margin-bottom:.4rem}
+.fg a{color:#b91c1c}
+.fg code{background:#fef2f2;border:1px solid #fecaca;border-radius:4px;padding:.1rem .35rem;font-size:.93em;color:#7f1d1d}
+.fg pre{background:#fff7f7;border:1px solid #fecaca;border-radius:8px;padding:1rem;overflow-x:auto;margin:0 0 1.2rem}
+.fg pre code{background:none;border:0;padding:0;color:#3f1d1d;font-size:.9rem}
+.fg table{width:100%;border-collapse:collapse;margin:0 0 1.3rem;font-size:.95rem}
+.fg th,.fg td{border:1px solid #e5e7eb;padding:.5rem .65rem;text-align:left;vertical-align:top}
+.fg th{background:#fef2f2;color:#111}
+.fg blockquote{border-left:3px solid #b91c1c;background:#fff7f7;padding:.7rem 1rem;margin:0 0 1.2rem}
+.fg .cta{display:inline-block;margin:0 0 1.4rem;padding:.6rem 1rem;border-radius:8px;background:#b91c1c;color:#fff;text-decoration:none;font-weight:700}
+.fg .meta{color:#6b7280;font-size:.88rem;margin-bottom:1.5rem}
+.fg .fig{margin:0 0 1.4rem;border:1px solid #f3f4f6;border-radius:10px;padding:.6rem}
+.fg figcaption{font-size:.82rem;color:#6b7280;text-align:center;margin-top:.35rem}
+.fg .rel{margin-top:2.5rem;border-top:1px solid #e5e7eb;padding-top:1.2rem}
+.fg .rel h2{font-size:1.1rem;margin-top:0}
+.fg footer{margin-top:2.5rem;border-top:1px solid #e5e7eb;padding-top:1rem;font-size:.88rem;color:#6b7280}
+.fg footer a{color:#6b7280;margin-right:.7rem}
+@media(max-width:640px){.fg h1{font-size:1.55rem}.fg h2{font-size:1.18rem}.fg table{display:block;overflow-x:auto}}
+</style>
+<script src="/meta-pixel.js" defer></script></head><body>
+<div class="fg">
+<nav class="top"><a href="/">Finora</a> › <a href="/guides/">Guides</a> › Tip and split maths that survives a large table</nav>
+<h1>Tip and split maths that survives a large table</h1>
+<p class="meta">Updated 2026-12-09 · Finora</p>
+<a class="cta" href="/?calculator=tip&lang=en">Open the calculator →</a>
+<p>Tipping is arithmetic with a social layer. The maths is trivial — multiply by a percentage, add, divide — but the arguments come from three places: whether the percentage applies before or after tax, how to split unevenly, and what to do when a service charge is already on the bill.</p>
+
+<h2>The basics</h2>
+<pre><code>tip        = bill × tipPercent / 100
+total      = bill + tip
+per person = total / people</code></pre>
+<p>A $120 bill with a 15% tip is $18, for a total of $138. Split four ways, $34.50 each — or $30 for the bill plus $4.50 for the tip.</p>
+
+<h2>Before tax or after tax?</h2>
+<p>Custom differs by country. In the United States the tip is normally calculated on the pre-tax subtotal, because tax is not service. In most of Europe and Asia a service charge or a rounded-up amount is normal, and in Japan and Korea tipping is not customary at all.</p>
+<table>
+<thead><tr><th>Bill</th><th>Tax (8%)</th><th>15% on pre-tax</th><th>15% on post-tax</th><th>Difference</th></tr></thead>
+<tbody>
+<tr><td>$100</td><td>$8</td><td>$15.00</td><td>$16.20</td><td>$1.20</td></tr>
+<tr><td>$250</td><td>$20</td><td>$37.50</td><td>$40.50</td><td>$3.00</td></tr>
+<tr><td>$600</td><td>$48</td><td>$90.00</td><td>$97.20</td><td>$7.20</td></tr>
+</tbody></table>
+<p>Not enough to argue about at a small table, and enough to notice on a large one. Pick a convention and be consistent.</p>
+
+<h2>Splitting with unequal shares</h2>
+<p>The fair method is proportional: each person pays for what they ordered, plus the same tip percentage on their own share.</p>
+<pre><code>person's share = (their subtotal × (1 + tipPercent/100)) + their share of tax</code></pre>
+<p>With a 20% tip and three people who ordered $40, $25 and $15 (subtotal $80, tax $6.40): each pays their subtotal × 1.20 plus tax proportional to their share — $48.00, $30.00 and $18.00, plus $3.20, $2.00, $1.20 of tax, for $51.20, $32.00 and $19.20. Total $102.40, which matches the bill plus tip.</p>
+<p>The simpler approach — total ÷ people — is fine when orders are similar and actively unfair when one person ordered the steak and another a salad.</p>
+
+<h2>The service charge trap</h2>
+<p>Many restaurants add a 10–18% service charge for large parties, and some add it for all tables. That charge is often the tip. Before adding another 20%, check the bill:</p>
+<ul>
+<li>Look for "service charge", "gratuity", "automatic gratuity" or "servizio" lines — they are usually not tax.</li>
+<li>Ask whether the service charge goes to staff or to the house. In some countries the legal answer is the house.</li>
+<li>If a service charge is included, tipping is optional and usually a small rounding-up.</li>
+</ul>
+<p>Adding 20% on top of an 18% service charge is a 38% total, which is rarely what the payer intended.</p>
+
+<h2>Rounding and payment friction</h2>
+<p>Card terminals often offer 15/18/20% buttons calculated on the post-tax total, which quietly chooses the more generous convention for you. If you care about the difference, calculate from the subtotal and enter the amount manually. When splitting by card, agree on the total first and let one person pay — separate card payments frequently lose a tip or double it.</p>
+
+<h2>Quick reference</h2>
+<table>
+<thead><tr><th>Bill (pre-tax)</th><th>10%</th><th>15%</th><th>18%</th><th>20%</th><th>25%</th></tr></thead>
+<tbody>
+<tr><td>$20</td><td>$2.00</td><td>$3.00</td><td>$3.60</td><td>$4.00</td><td>$5.00</td></tr>
+<tr><td>$50</td><td>$5.00</td><td>$7.50</td><td>$9.00</td><td>$10.00</td><td>$12.50</td></tr>
+<tr><td>$100</td><td>$10.00</td><td>$15.00</td><td>$18.00</td><td>$20.00</td><td>$25.00</td></tr>
+<tr><td>$200</td><td>$20.00</td><td>$30.00</td><td>$36.00</td><td>$40.00</td><td>$50.00</td></tr>
+</tbody></table>
+<p>Mental shortcut for 15%: take 10% and add half of it. For 20%: take 10% and double it. Both are accurate enough to check a receipt.</p>
+
+<h2>FAQ</h2>
+<h3>Is it rude to tip less than 15%?</h3>
+<p>In the United States 15–20% is the usual range for table service, and less signals dissatisfaction. In countries where service is included in wages, a few percent or rounding up is normal and 20% is generous rather than expected.</p>
+<h3>Should I tip on takeout?</h3>
+<p>A small amount for packing and handling is common in markets where tipping exists; the full table-service percentage is not expected.</p>
+<h3>Do I tip on the tax?</h3>
+<p>Conventionally no. Many apps calculate on the post-tax total by default, which is why the suggested amounts run slightly high.</p>
+<h3>What about a mandatory gratuity for a large party?</h3>
+<p>It is usually the tip. Check the line, and add only if the service warrants more.</p>
+<p>Enter any bill and percentage in the <a href="/?calculator=tip&amp;lang=en">tip calculator</a> to get the tip, the total and the per-person amount for any group size.</p>
+
+<nav class="rel"><h2>Related guides</h2><ul><li><a href="/guides/compound-interest-formula">Compound interest formula with a growth chart</a></li><li><a href="/guides/roi-formula">ROI formula: cost, gain and the percentage in between</a></li><li><a href="/guides/loan-payment-formula">Loan payment formula: the monthly payment, and what it hides</a></li><li><a href="/guides/inflation-purchasing-power">Inflation and purchasing power over time</a></li><li><a href="/guides/retirement-savings-goal">Retirement savings goal: how much you need and how much to save</a></li></ul>
+<p><a href="/guides/">All formula guides</a> · <a href="/">All calculators</a></p></nav>
+<footer><a href="/">Calculators</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a><a href="/terms/">Terms</a>
+<p>Finora gives educational estimates only. It is not financial, tax, legal or investment advice.</p></footer>
+</div>
+</body></html>

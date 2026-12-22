@@ -142,7 +142,7 @@ const HOME_FAQ = [
 
 // ---------- html helpers ----------
 const NAV = `<nav aria-label="Calculators"><ul>${CALCS.map(c => `<li><a href="/${c.slug}/">${esc(c.name)}</a></li>`).join('')}</ul></nav>`;
-const FOOT = `<footer><p><a href="/">Calculators</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/contact/">Contact</a> · <a href="/terms/">Terms</a> · <a href="/llms.txt">llms.txt</a></p><p>Finora gives educational estimates only. It is not financial, tax, legal or investment advice.</p></footer>`;
+const FOOT = `<footer><p><a href="/">Calculators</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/contact/">Contact</a> · <a href="/terms/">Terms</a> · <span>llms.txt</span></p><p>Finora gives educational estimates only. It is not financial, tax, legal or investment advice.</p></footer>`;
 const jsonLd = o => `<script type="application/ld+json" id="structured-data">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
 const ORG = { '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'Finora', url: `${SITE}/`, description: 'Finora publishes free browser-based financial calculators with documented formulas.' };
 const WEBSITE = { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'Finora', publisher: { '@id': ORG['@id'] } };
@@ -197,7 +197,7 @@ ${faqHtml(c.faq)}
   lens(url, title, desc);
   const body = `<h1>Finora Financial Calculators</h1><p>Finora offers nine free calculators for everyday money decisions. Each one shows its formula, a worked example and its limits, and runs entirely in your browser.</p>
 <section><h2>Choose a calculator</h2><ul>${CALCS.map(c => `<li><a href="/${c.slug}/"><strong>${esc(c.name)}</strong></a>: ${esc(c.answer)}</li>`).join('')}</ul></section>
-<section><h2>Guides</h2><ul><li><a href="/guides/compound-interest-formula.html">Compound interest formula</a></li><li><a href="/guides/roi-formula.html">ROI formula</a></li><li><a href="/guides/loan-payment-formula.html">Loan payment formula</a></li><li><a href="/guides/retirement-savings-goal.html">Retirement savings goal</a></li><li><a href="/guides/inflation-purchasing-power.html">Inflation and purchasing power</a></li></ul></section>
+<section><h2>Guides</h2><ul><li><a href="/guides/compound-interest-formula">Compound interest formula</a></li><li><a href="/guides/roi-formula">ROI formula</a></li><li><a href="/guides/loan-payment-formula">Loan payment formula</a></li><li><a href="/guides/retirement-savings-goal">Retirement savings goal</a></li><li><a href="/guides/inflation-purchasing-power">Inflation and purchasing power</a></li></ul></section>
 ${faqHtml(HOME_FAQ)}`;
   write('index.html', page({ url, title, desc, bodyHtml: body, graph: [ORG, WEBSITE, faqLd(url, HOME_FAQ), { '@type': 'ItemList', '@id': url + '#calculators', name: 'Finora calculators', itemListElement: CALCS.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: `${SITE}/${c.slug}/` })) }] }));
 }
@@ -227,12 +227,20 @@ for (const [k, p] of Object.entries(T)) {
 }
 
 // ---------- 404 ----------
-write('404.html', page({ url: `${SITE}/404.html`, title: 'Page not found | Finora', desc: 'This page does not exist. Use the calculator list to find the Finora tool you need.', bodyHtml: `<h1>Page not found</h1><p>The page you requested does not exist.</p>${NAV}`, graph: [ORG], noindex: true }));
+// No ad loader on an error page (AdSense: no ads on pages without content).
+write('404.html', page({ url: `${SITE}/404.html`, title: 'Page not found | Finora', desc: 'This page does not exist. Use the calculator list to find the Finora tool you need.', bodyHtml: `<h1>Page not found</h1><p>The page you requested does not exist.</p>${NAV}`, graph: [ORG], noindex: true }).replace(/<script async src="https:\/\/pagead2[^>]*><\/script>\n/, ''));
+
+// ---------- legal pages ----------
+// The published policy pages are standalone documents (no app bundle); they replace the prerendered versions.
+for (const k of ['privacy', 'terms']) write(`${k}/index.html`, fs.readFileSync(path.join(root, 'static-pages', k, 'index.html'), 'utf8'));
 
 // ---------- sitemap ----------
-const guides = fs.readdirSync(path.join(root, 'public/guides')).filter(f => f.endsWith('.html')).map(f => `${SITE}/guides/${f}`);
+// Hosting uses html_handling auto-trailing-slash: guides/x.html is served (and canonical) at /guides/x, guides/index.html at /guides/.
+const guides = fs.readdirSync(path.join(root, 'public/guides')).filter(f => f.endsWith('.html')).map(f => `${SITE}/guides/${f === 'index.html' ? '' : f.slice(0, -5)}`);
+// Real last-changed dates; everything else falls back to DATE.
+const LASTMOD = { '/about/': '2026-11-17', '/privacy/': '2026-11-17', '/contact/': '2026-11-17', '/terms/': '2026-11-17', '/guides/': '2026-12-13', '/guides/savings-goal-planning': '2026-12-13', '/guides/tip-and-split': '2026-12-13', '/guides/break-even-units': '2026-12-13' };
 const urls = [`${SITE}/`, ...CALCS.map(c => `${SITE}/${c.slug}/`), `${SITE}/about/`, `${SITE}/privacy/`, `${SITE}/contact/`, `${SITE}/terms/`, ...guides];
-write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u, i) => `  <url><loc>${u}</loc><lastmod>${DATE}</lastmod><priority>${i === 0 ? '1.0' : u.includes('/guides/') ? '0.6' : '0.8'}</priority></url>`).join('\n')}\n</urlset>\n`);
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u, i) => `  <url><loc>${u}</loc><lastmod>${LASTMOD[u.slice(SITE.length)] || DATE}</lastmod><priority>${i === 0 ? '1.0' : /\/guides\/./.test(u) ? '0.6' : '0.8'}</priority></url>`).join('\n')}\n</urlset>\n`);
 
 let bad = 0;
 for (const [u, t, d] of checks) { const ok = t >= 50 && t <= 60 && d >= 150 && d <= 160; if (!ok) bad++; console.log(ok ? 'ok ' : 'BAD', u, 'title', t, 'desc', d); }

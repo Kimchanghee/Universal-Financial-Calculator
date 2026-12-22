@@ -1,0 +1,123 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Savings goal formula: monthly amount, deadline and reality | Finora</title>
+<meta name="description" content="The formula that turns a target and a date into a monthly amount, why the answer changes with the interest rate, and how to recover when you fall behind."/>
+<meta name="robots" content="index, follow, max-image-preview:large"/>
+<meta name="google-adsense-account" content="ca-pub-4490818204529253"/>
+<link rel="canonical" href="https://finoracalc.tech/guides/savings-goal-planning"/>
+<meta property="og:type" content="article"/><meta property="og:title" content="Savings goal formula: monthly amount, deadline and reality"/>
+<meta property="og:description" content="The formula that turns a target and a date into a monthly amount, why the answer changes with the interest rate, and how to recover when you fall behind."/>
+<meta property="og:url" content="https://finoracalc.tech/guides/savings-goal-planning"/><meta property="og:site_name" content="Finora"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Savings goal formula: monthly amount, deadline and reality", "description": "The formula that turns a target and a date into a monthly amount, why the answer changes with the interest rate, and how to recover when you fall behind.", "inLanguage": "en", "author": {"@type": "Organization", "name": "Finora"}, "publisher": {"@type": "Organization", "name": "Finora"}, "datePublished": "2026-12-09", "dateModified": "2026-12-09", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://finoracalc.tech/guides/savings-goal-planning"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Finora calculators", "item": "https://finoracalc.tech/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://finoracalc.tech/guides/"}, {"@type": "ListItem", "position": 3, "name": "Savings goal formula: monthly amount, deadline and reality", "item": "https://finoracalc.tech/guides/savings-goal-planning"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4490818204529253" crossorigin="anonymous"></script>
+<style id="fg-20261209">
+body{margin:0;background:#fff;color:#111827;font-family:system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif;line-height:1.75}
+.fg{max-width:46rem;margin:0 auto;padding:2.5rem 1.15rem 4rem}
+.fg nav.top{font-size:.9rem;color:#6b7280;margin-bottom:1.2rem}
+.fg h1{font-size:2rem;line-height:1.25;margin:0 0 .6rem;color:#111}
+.fg h2{font-size:1.32rem;margin:2.2rem 0 .7rem;color:#b91c1c;line-height:1.35}
+.fg h3{font-size:1.06rem;margin:1.5rem 0 .45rem;color:#111}
+.fg p{margin:0 0 1rem}
+.fg ul,.fg ol{margin:0 0 1rem 1.25rem;padding:0}
+.fg li{margin-bottom:.4rem}
+.fg a{color:#b91c1c}
+.fg code{background:#fef2f2;border:1px solid #fecaca;border-radius:4px;padding:.1rem .35rem;font-size:.93em;color:#7f1d1d}
+.fg pre{background:#fff7f7;border:1px solid #fecaca;border-radius:8px;padding:1rem;overflow-x:auto;margin:0 0 1.2rem}
+.fg pre code{background:none;border:0;padding:0;color:#3f1d1d;font-size:.9rem}
+.fg table{width:100%;border-collapse:collapse;margin:0 0 1.3rem;font-size:.95rem}
+.fg th,.fg td{border:1px solid #e5e7eb;padding:.5rem .65rem;text-align:left;vertical-align:top}
+.fg th{background:#fef2f2;color:#111}
+.fg blockquote{border-left:3px solid #b91c1c;background:#fff7f7;padding:.7rem 1rem;margin:0 0 1.2rem}
+.fg .cta{display:inline-block;margin:0 0 1.4rem;padding:.6rem 1rem;border-radius:8px;background:#b91c1c;color:#fff;text-decoration:none;font-weight:700}
+.fg .meta{color:#6b7280;font-size:.88rem;margin-bottom:1.5rem}
+.fg .fig{margin:0 0 1.4rem;border:1px solid #f3f4f6;border-radius:10px;padding:.6rem}
+.fg figcaption{font-size:.82rem;color:#6b7280;text-align:center;margin-top:.35rem}
+.fg .rel{margin-top:2.5rem;border-top:1px solid #e5e7eb;padding-top:1.2rem}
+.fg .rel h2{font-size:1.1rem;margin-top:0}
+.fg footer{margin-top:2.5rem;border-top:1px solid #e5e7eb;padding-top:1rem;font-size:.88rem;color:#6b7280}
+.fg footer a{color:#6b7280;margin-right:.7rem}
+@media(max-width:640px){.fg h1{font-size:1.55rem}.fg h2{font-size:1.18rem}.fg table{display:block;overflow-x:auto}}
+</style>
+<script src="/meta-pixel.js" defer></script></head><body>
+<div class="fg">
+<nav class="top"><a href="/">Finora</a> › <a href="/guides/">Guides</a> › Savings goal formula: monthly amount, deadline and reality</nav>
+<h1>Savings goal formula: monthly amount, deadline and reality</h1>
+<p class="meta">Updated 2026-12-09 · Finora</p>
+<a class="cta" href="/?calculator=savings&lang=en">Open the calculator →</a>
+<p>A savings goal is a target with a date attached. Without the date it is a wish; with it, the arithmetic produces a number that either fits your budget or tells you the goal has to change. This guide covers the monthly amount, the three ways to close a shortfall, and why the interest rate matters less than most people hope.</p>
+
+<h2>The formula</h2>
+<pre><code>d = (target − P(1+i)^m) × i / ((1+i)^m − 1)
+
+d = monthly deposit        P = starting balance
+i = monthly interest rate  m = number of months</code></pre>
+<p>If you start from zero and ignore interest, it collapses to <code>target ÷ months</code>, which is the number most people use and the one that overstates what is needed.</p>
+
+<h2>Worked example: $20,000 in three years</h2>
+<table>
+<thead><tr><th>Approach</th><th>Monthly amount</th><th>Total paid in</th><th>Interest earned</th></tr></thead>
+<tbody>
+<tr><td>No interest</td><td>$555.56</td><td>$20,000</td><td>$0</td></tr>
+<tr><td>2% a year</td><td>$539.28</td><td>$19,414</td><td>$586</td></tr>
+<tr><td>4% a year</td><td>$523.31</td><td>$18,839</td><td>$1,161</td></tr>
+<tr><td>7% a year</td><td>$500.66</td><td>$18,024</td><td>$1,976</td></tr>
+</tbody></table>
+<p>Doubling the rate from 2% to 4% saves $16 a month; moving from 0% to 4% saves $32. Over three years, interest is a helpful nudge, not a strategy. The rate matters much more on decades-long goals.</p>
+<table>
+<thead><tr><th>Goal horizon</th><th>Effect of 4% vs 0% on the monthly amount</th></tr></thead>
+<tbody>
+<tr><td>1 year</td><td>2% lower</td></tr>
+<tr><td>3 years</td><td>6% lower</td></tr>
+<tr><td>10 years</td><td>19% lower</td></tr>
+<tr><td>20 years</td><td>32% lower</td></tr>
+</tbody></table>
+
+<h2>Starting from an existing balance</h2>
+<p>With $5,000 already saved toward the $20,000 goal in three years at 2%, the monthly amount drops from $539.28 to $404.00 — the existing balance grows to about $5,306 and carries roughly a third of the goal. The formula handles this automatically; doing it by hand usually forgets that the existing money also earns.</p>
+
+<h2>When the number does not fit the budget</h2>
+<p>There are only three levers, and they are not equally painful:</p>
+<ol>
+<li><strong>Extend the deadline.</strong> $20,000 at $400 a month needs 50 months instead of 36. Cheapest in cash-flow terms, most expensive in patience.</li>
+<li><strong>Lower the target.</strong> Reducing from $20,000 to $15,000 cuts the monthly amount by 25%. Often the right answer for a goal that was set by feel.</li>
+<li><strong>Increase income or cut elsewhere.</strong> The hardest to sustain, and the only one that keeps both target and date.</li>
+</ol>
+<p>Choose one deliberately; choosing none is how a goal quietly becomes a wish again.</p>
+
+<h2>Recovering when you fall behind</h2>
+<p>Suppose after 12 months at $539 you have $6,200 instead of the planned $6,600. Options:</p>
+<table>
+<thead><tr><th>Response</th><th>New monthly amount</th><th>Total extra cost</th></tr></thead>
+<tbody>
+<tr><td>Do nothing</td><td>$539</td><td>Ends ~$400 short</td></tr>
+<tr><td>Catch up over remaining 24 months</td><td>$554.50</td><td>—</td></tr>
+<tr><td>Add one extra payment now</td><td>$539</td><td>Back on track immediately</td></tr>
+</tbody></table>
+<p>A single top-up is usually easier than raising every later payment, and it restores the compounding that the shortfall removed.</p>
+
+<h2>Choosing where to keep the money</h2>
+<ul>
+<li><strong>Under 2 years:</strong> a savings account or money market fund. The return is small; the certainty is the point.</li>
+<li><strong>2–5 years:</strong> short-term bonds or certificates, matched to the date.</li>
+<li><strong>Over 5 years:</strong> a diversified portfolio becomes reasonable, accepting that a bad year near the deadline could leave you short.</li>
+</ul>
+<p>The rule that matters: the closer the deadline, the less the money should depend on market timing.</p>
+
+<h2>FAQ</h2>
+<h3>Should I save for several goals at once?</h3>
+<p>Yes, but give each one its own number and its own account. A single pot produces the illusion of progress on all of them and certainty on none.</p>
+<h3>Does paying off debt count as saving?</h3>
+<p>It is a return equal to the interest rate avoided, usually tax-free. A credit card at 20% is a better "savings vehicle" than any account, because paying it down returns 20%.</p>
+<h3>What if I can only save irregular amounts?</h3>
+<p>Use the annual figure ÷ 12 as a baseline and treat windfalls as catch-up payments. The formula assumes regularity; reality does not, so build in a small buffer.</p>
+<h3>How do I account for inflation in a long goal?</h3>
+<p>Increase the target by expected inflation, or use a real (after-inflation) return. For a five-year goal the difference is small; for twenty years it is not.</p>
+<p>Enter your target, deadline and starting balance in the <a href="/?calculator=savings&amp;lang=en">savings goal calculator</a> to see the monthly amount for your own case.</p>
+
+<nav class="rel"><h2>Related guides</h2><ul><li><a href="/guides/compound-interest-formula">Compound interest formula with a growth chart</a></li><li><a href="/guides/roi-formula">ROI formula: cost, gain and the percentage in between</a></li><li><a href="/guides/loan-payment-formula">Loan payment formula: the monthly payment, and what it hides</a></li><li><a href="/guides/inflation-purchasing-power">Inflation and purchasing power over time</a></li><li><a href="/guides/retirement-savings-goal">Retirement savings goal: how much you need and how much to save</a></li></ul>
+<p><a href="/guides/">All formula guides</a> · <a href="/">All calculators</a></p></nav>
+<footer><a href="/">Calculators</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a><a href="/terms/">Terms</a>
+<p>Finora gives educational estimates only. It is not financial, tax, legal or investment advice.</p></footer>
+</div>
+</body></html>

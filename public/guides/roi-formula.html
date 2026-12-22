@@ -1,67 +1,122 @@
-<!doctype html>
-<html lang="en">
-  <head>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-N3BTEH4BPG"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-N3BTEH4BPG');</script>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>ROI Formula | Return on Investment Calculator</title>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <meta name="description" content="Direct ROI formula for calculating investment profit, total return, and return on investment percentage.">
-    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-    <link rel="canonical" href="https://finoracalc.tech/guides/roi-formula.html">
-    <style>
-      body{margin:0;background:#fff7f7;color:#1f2937;font-family:Arial,Helvetica,sans-serif;line-height:1.6}
-      main{max-width:880px;margin:0 auto;padding:40px 20px}
-      a{color:#b91c1c} h1{color:#991b1b;line-height:1.2} h2{margin-top:32px;color:#111827}
-      code{background:#fff;border:1px solid #fecaca;border-radius:6px;padding:2px 6px}
-      .box{border:1px solid #fecaca;background:#fff;border-radius:8px;padding:18px;margin:18px 0}
-    </style>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Article",
-        "headline": "ROI Formula",
-        "description": "How to calculate return on investment percentage and profit.",
-        "dateModified": "2026-04-29",
-        "mainEntityOfPage": "https://finoracalc.tech/guides/roi-formula.html"
-      }
-    </script>
-    <script>
-  window.addEventListener('click', function(event) {
-    var link = event.target && event.target.closest ? event.target.closest('a[rel*="sponsored"], [data-affiliate-link]') : null;
-    if (!link || typeof window.gtag !== 'function') return;
-    window.gtag('event', 'affiliate_click', {
-      merchant: (link.textContent || '').trim().slice(0, 60) || 'partner',
-      placement: link.getAttribute('data-placement') || link.getAttribute('aria-label') || 'sponsored-link',
-      page_location: window.location.href
-    });
-  }, { capture: true });
-</script>
-</head>
-  <body>
-    <main>
-      <p><a href="/?calculator=roi&amp;lang=en">Open the ROI calculator</a></p>
-      <h1>ROI Formula</h1>
-      <p>ROI shows how much gain or loss an investment produced compared with the amount invested.</p>
-      <section class="box">
-        <h2>Core formula</h2>
-        <p><code>ROI = ((final value - initial cost) / initial cost) * 100</code></p>
-        <p><code>Net profit = final value - initial cost</code></p>
-      </section>
-      <h2>Answer summary</h2>
-      <p>A positive ROI means the final value is above the cost. A negative ROI means the investment lost value.</p>
-      <p>Related: <a href="/guides/compound-interest-formula.html">compound interest</a>, <a href="/guides/loan-payment-formula.html">loan payment formula</a>.</p>
-      <section class="box">
-        <h2>Quick worksheet before using the calculator</h2>
-        <p>Use this short worksheet to keep the page useful before you open the live calculator. Enter a rough amount, a rate or percentage, and a time period, then use the button as a deliberate step into the calculator rather than clicking away to an unrelated destination.</p>
-        <form action="/" method="get">
-          <label>Amount <input name="amount" inputmode="decimal" placeholder="10000" style="display:block;width:100%;box-sizing:border-box;margin:6px 0 12px;padding:10px;border:1px solid #fecaca;border-radius:6px"></label>
-          <label>Rate or percentage <input name="rate" inputmode="decimal" placeholder="5" style="display:block;width:100%;box-sizing:border-box;margin:6px 0 12px;padding:10px;border:1px solid #fecaca;border-radius:6px"></label>
-          <label>Years or periods <input name="periods" inputmode="decimal" placeholder="10" style="display:block;width:100%;box-sizing:border-box;margin:6px 0 12px;padding:10px;border:1px solid #fecaca;border-radius:6px"></label>
-          <button type="submit" style="border:0;border-radius:6px;background:#b91c1c;color:white;padding:10px 14px;font-weight:bold">Open the live calculator with these notes</button>
-        </form>
-        <p>Before relying on a result, compare at least two scenarios: conservative, expected, and optimistic. For financial planning, the calculator is a planning aid, not tax, lending, or investment advice.</p>
-      </section>
-    </main>
-  </body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ROI formula: cost, gain and the percentage in between | Finora</title>
+<meta name="description" content="Return on investment with three worked examples, the difference between ROI and annualised return, and why fees change the answer more than people expect."/>
+<meta name="robots" content="index, follow, max-image-preview:large"/>
+<meta name="google-adsense-account" content="ca-pub-4490818204529253"/>
+<link rel="canonical" href="https://finoracalc.tech/guides/roi-formula"/>
+<meta property="og:type" content="article"/><meta property="og:title" content="ROI formula: cost, gain and the percentage in between"/>
+<meta property="og:description" content="Return on investment with three worked examples, the difference between ROI and annualised return, and why fees change the answer more than people expect."/>
+<meta property="og:url" content="https://finoracalc.tech/guides/roi-formula"/><meta property="og:site_name" content="Finora"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ROI formula: cost, gain and the percentage in between", "description": "Return on investment with three worked examples, the difference between ROI and annualised return, and why fees change the answer more than people expect.", "inLanguage": "en", "author": {"@type": "Organization", "name": "Finora"}, "publisher": {"@type": "Organization", "name": "Finora"}, "datePublished": "2026-12-09", "dateModified": "2026-12-09", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://finoracalc.tech/guides/roi-formula"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Finora calculators", "item": "https://finoracalc.tech/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://finoracalc.tech/guides/"}, {"@type": "ListItem", "position": 3, "name": "ROI formula: cost, gain and the percentage in between", "item": "https://finoracalc.tech/guides/roi-formula"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4490818204529253" crossorigin="anonymous"></script>
+<style id="fg-20261209">
+body{margin:0;background:#fff;color:#111827;font-family:system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif;line-height:1.75}
+.fg{max-width:46rem;margin:0 auto;padding:2.5rem 1.15rem 4rem}
+.fg nav.top{font-size:.9rem;color:#6b7280;margin-bottom:1.2rem}
+.fg h1{font-size:2rem;line-height:1.25;margin:0 0 .6rem;color:#111}
+.fg h2{font-size:1.32rem;margin:2.2rem 0 .7rem;color:#b91c1c;line-height:1.35}
+.fg h3{font-size:1.06rem;margin:1.5rem 0 .45rem;color:#111}
+.fg p{margin:0 0 1rem}
+.fg ul,.fg ol{margin:0 0 1rem 1.25rem;padding:0}
+.fg li{margin-bottom:.4rem}
+.fg a{color:#b91c1c}
+.fg code{background:#fef2f2;border:1px solid #fecaca;border-radius:4px;padding:.1rem .35rem;font-size:.93em;color:#7f1d1d}
+.fg pre{background:#fff7f7;border:1px solid #fecaca;border-radius:8px;padding:1rem;overflow-x:auto;margin:0 0 1.2rem}
+.fg pre code{background:none;border:0;padding:0;color:#3f1d1d;font-size:.9rem}
+.fg table{width:100%;border-collapse:collapse;margin:0 0 1.3rem;font-size:.95rem}
+.fg th,.fg td{border:1px solid #e5e7eb;padding:.5rem .65rem;text-align:left;vertical-align:top}
+.fg th{background:#fef2f2;color:#111}
+.fg blockquote{border-left:3px solid #b91c1c;background:#fff7f7;padding:.7rem 1rem;margin:0 0 1.2rem}
+.fg .cta{display:inline-block;margin:0 0 1.4rem;padding:.6rem 1rem;border-radius:8px;background:#b91c1c;color:#fff;text-decoration:none;font-weight:700}
+.fg .meta{color:#6b7280;font-size:.88rem;margin-bottom:1.5rem}
+.fg .fig{margin:0 0 1.4rem;border:1px solid #f3f4f6;border-radius:10px;padding:.6rem}
+.fg figcaption{font-size:.82rem;color:#6b7280;text-align:center;margin-top:.35rem}
+.fg .rel{margin-top:2.5rem;border-top:1px solid #e5e7eb;padding-top:1.2rem}
+.fg .rel h2{font-size:1.1rem;margin-top:0}
+.fg footer{margin-top:2.5rem;border-top:1px solid #e5e7eb;padding-top:1rem;font-size:.88rem;color:#6b7280}
+.fg footer a{color:#6b7280;margin-right:.7rem}
+@media(max-width:640px){.fg h1{font-size:1.55rem}.fg h2{font-size:1.18rem}.fg table{display:block;overflow-x:auto}}
+</style>
+<script src="/meta-pixel.js" defer></script></head><body>
+<div class="fg">
+<nav class="top"><a href="/">Finora</a> › <a href="/guides/">Guides</a> › ROI formula: cost, gain and the percentage in between</nav>
+<h1>ROI formula: cost, gain and the percentage in between</h1>
+<p class="meta">Updated 2026-12-09 · Finora</p>
+<a class="cta" href="/?calculator=roi&lang=en">Open the calculator →</a>
+<p>Return on investment answers a single question: for every unit of money put at risk, how much came back? The formula is three lines long, and almost every argument about it comes from two things it does not say — how long the money was tied up, and what it cost to get it back.</p>
+
+<h2>The formula</h2>
+<pre><code>ROI = (final value − initial investment) / initial investment × 100
+net profit = final value − initial investment</code></pre>
+<p>A positive ROI means the final value is above the cost; a negative ROI means the investment lost value. Both are expressed as a percentage of the amount invested, which is what makes investments of different sizes comparable.</p>
+
+<h2>Worked example</h2>
+<table>
+<tbody>
+<tr><th scope="row">Initial investment</th><td>$10,000</td></tr>
+<tr><th scope="row">Final value of investment</th><td>$12,500</td></tr>
+<tr><th scope="row">Net profit</th><td>$2,500</td></tr>
+<tr><th scope="row">ROI</th><td>25%</td></tr>
+</tbody></table>
+<p>With $150 of purchase fees and $180 of selling costs, the effective cost is $10,150 and the proceeds $12,320: net profit $2,170, ROI 21.4%. Fees of 3.3% of the capital reduced the return by 3.6 percentage points — more than their own size, because they hit both ends.</p>
+
+<h2>What ROI ignores</h2>
+<ul>
+<li><strong>Time.</strong> 25% in three months and 25% in three years are not the same investment. Annualise before comparing: (1 + ROI)<sup>1/years</sup> − 1 gives 144% a year and 7.7% a year respectively.</li>
+<li><strong>Risk.</strong> A return that required surviving a 50% drawdown is not equivalent to one that never went below its starting value.</li>
+<li><strong>Cash flows during the holding period.</strong> If dividends, rent or additional contributions arrived along the way, simple ROI misstates the result. Use IRR or money-weighted return for those.</li>
+<li><strong>Opportunity cost.</strong> The same $10,000 could have earned a risk-free rate; ROI does not subtract it.</li>
+</ul>
+
+<h2>Three comparisons that look identical and are not</h2>
+<table>
+<thead><tr><th>Case</th><th>Invested</th><th>Returned</th><th>ROI</th><th>Held</th><th>Annualised</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>$10,000</td><td>$12,500</td><td>25%</td><td>3 months</td><td>144.1%</td></tr>
+<tr><td>B</td><td>$10,000</td><td>$12,500</td><td>25%</td><td>1 year</td><td>25.0%</td></tr>
+<tr><td>C</td><td>$10,000</td><td>$12,500</td><td>25%</td><td>5 years</td><td>4.6%</td></tr>
+</tbody></table>
+<p>Case C is barely better than a savings account after tax, and it locked the capital for five years. The ROI is the same in all three; the investment is not.</p>
+
+<h2>ROI on a leveraged or partly funded position</h2>
+<p>When you control more value than you put in, the denominator is your capital, not the position size. Post $1,000 of margin to control $10,000 and earn $500: the return on the position is 5%, and the ROI on your capital is 50%. Both are correct answers to different questions, and quoting one as the other is the most common way a good result is made to look better than it is.</p>
+
+<h2>Negative ROI and recovery</h2>
+<p>A −50% ROI needs +100% to get back to the starting point, because the recovery is calculated on a smaller base. This asymmetry is why loss avoidance and return seeking are not interchangeable:</p>
+<table>
+<thead><tr><th>Loss</th><th>ROI needed to recover</th></tr></thead>
+<tbody>
+<tr><td>−10%</td><td>+11.1%</td></tr>
+<tr><td>−25%</td><td>+33.3%</td></tr>
+<tr><td>−50%</td><td>+100%</td></tr>
+<tr><td>−75%</td><td>+300%</td></tr>
+</tbody></table>
+
+<h2>Using ROI honestly</h2>
+<ol>
+<li>State the period with the number. "25% ROI" alone is not information.</li>
+<li>Include costs on both sides, not just the purchase.</li>
+<li>Compare against a benchmark, not against zero.</li>
+<li>For anything with intermediate cash flows, use IRR rather than simple ROI.</li>
+<li>Never compare a leveraged ROI with an unleveraged one without saying so.</li>
+</ol>
+
+<h2>FAQ</h2>
+<h3>Is ROI the same as return on equity?</h3>
+<p>No. ROE compares profit to shareholders' equity in a business; ROI compares gain to the capital invested in a specific investment. For a company, ROE is a financing-and-performance measure; ROI is a project measure.</p>
+<h3>Can ROI be negative?</h3>
+<p>Yes, when the final value is below the investment. A −20% ROI means you got back 80% of what you put in.</p>
+<h3>Should I use ROI or IRR?</h3>
+<p>Simple ROI for a single start and end value; IRR when money moves in or out during the holding period, because IRR accounts for timing.</p>
+<h3>Does ROI include tax?</h3>
+<p>Usually not. Tax-adjusted ROI needs after-tax proceeds and the tax cost of the gain, which vary by jurisdiction and holding period.</p>
+<p>Enter your own cost and final value in the <a href="/?calculator=roi&amp;lang=en">ROI calculator</a> to get the percentage and the net profit together.</p>
+
+<nav class="rel"><h2>Related guides</h2><ul><li><a href="/guides/compound-interest-formula">Compound interest formula with a growth chart</a></li><li><a href="/guides/loan-payment-formula">Loan payment formula: the monthly payment, and what it hides</a></li><li><a href="/guides/inflation-purchasing-power">Inflation and purchasing power over time</a></li><li><a href="/guides/retirement-savings-goal">Retirement savings goal: how much you need and how much to save</a></li><li><a href="/guides/savings-goal-planning">Savings goal formula: monthly amount, deadline and reality</a></li></ul>
+<p><a href="/guides/">All formula guides</a> · <a href="/">All calculators</a></p></nav>
+<footer><a href="/">Calculators</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a><a href="/terms/">Terms</a>
+<p>Finora gives educational estimates only. It is not financial, tax, legal or investment advice.</p></footer>
+</div>
+</body></html>
