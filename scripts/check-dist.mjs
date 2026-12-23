@@ -24,5 +24,9 @@ for (const f of files) {
     if (s.includes('/locales/')) need(f, '/locales/en.json');
   }
 }
+// Files that no page links to but that search engines request (IndexNow key, Search Console token, crawl files).
+for (const f of fs.readdirSync(process.env.PUBLIC_DIR || path.join(dist, '..', 'public')).filter(f => /\.(txt|html)$/.test(f) && f !== 'discover.html')) need('public/', '/' + f);
+need('crawl files', '/sitemap.xml'); need('crawl files', '/404.html');
+for (const m of fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8').matchAll(/<loc>https:\/\/finoracalc\.tech([^<]*)<\/loc>/g)) need('sitemap.xml', m[1]);
 if (missing.size) { console.error('missing files:\n' + [...missing].join('\n')); process.exit(1); }
 console.log(`check-dist: ${files.length} files, ${refs} references, 0 missing`);

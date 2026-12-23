@@ -115,7 +115,7 @@ const CompoundInterestCalculator: React.FC = () => {
 
     return (
         <div>
-            <h2 className="text-4xl font-extrabold mb-8 bg-gradient-to-r from-slate-800 via-red-700 to-rose-700 bg-clip-text text-transparent">{t('compoundInterestTitle')}</h2>
+            <h1 className="text-4xl font-extrabold mb-8 bg-gradient-to-r from-slate-800 via-red-700 to-rose-700 bg-clip-text text-transparent">{t('compoundInterestTitle')}</h1>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2">
                 <InputField id="principal" label={t('principal')} value={formatForDisplay(principal)} onChange={e => setPrincipal(parseForCalculation(e.target.value))} unit={currency.symbol} />
                 <InputField id="rate" label={t('annualRate')} value={rate} onChange={e => setRate(parseForCalculation(e.target.value))} unit="%" />

@@ -56,7 +56,7 @@ const RetirementCalculator: React.FC = () => {
 
     return (
         <div>
-            <h2 className="text-3xl font-bold mb-6 text-slate-800">{t('retirementTitle')}</h2>
+            <h1 className="text-3xl font-bold mb-6 text-slate-800">{t('retirementTitle')}</h1>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6">
                 <InputField id="currentAge" label={t('currentAge')} value={currentAge} onChange={e => setCurrentAge(parseForCalculation(e.target.value))} />
                 <InputField id="retirementAge" label={t('retirementAge')} value={retirementAge} onChange={e => setRetirementAge(parseForCalculation(e.target.value))} />

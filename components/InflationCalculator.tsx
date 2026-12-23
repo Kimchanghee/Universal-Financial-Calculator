@@ -43,7 +43,7 @@ const InflationCalculator: React.FC = () => {
 
     return (
         <div>
-            <h2 className="text-3xl font-bold mb-6 text-slate-800">{t('inflationTitle')}</h2>
+            <h1 className="text-3xl font-bold mb-6 text-slate-800">{t('inflationTitle')}</h1>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6">
                 <InputField id="initialAmount" label={t('initialAmount')} value={formatForDisplay(initialAmount)} onChange={e => setInitialAmount(parseForCalculation(e.target.value))} unit={currency.symbol} />
                 <InputField id="inflationRate" label={t('annualInflationRate')} value={inflationRate} onChange={e => setInflationRate(parseForCalculation(e.target.value))} unit="%" />

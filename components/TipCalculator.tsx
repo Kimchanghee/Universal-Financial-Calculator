@@ -44,7 +44,7 @@ const TipCalculator: React.FC = () => {
 
     return (
         <div>
-            <h2 className="text-3xl font-bold mb-6 text-slate-800">{t('tipTitle')}</h2>
+            <h1 className="text-3xl font-bold mb-6 text-slate-800">{t('tipTitle')}</h1>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6">
                 <InputField id="billAmount" label={t('billAmount')} value={formatForDisplay(billAmount)} onChange={e => setBillAmount(parseForCalculation(e.target.value))} unit={currency.symbol} />
                 <InputField id="tipPercentage" label={t('tipPercentage')} value={tipPercentage} onChange={e => setTipPercentage(parseForCalculation(e.target.value))} unit="%" />

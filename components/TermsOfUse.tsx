@@ -13,7 +13,7 @@ export const TERMS_SECTIONS: { title: string; body: string }[] = [
 
 const TermsOfUse: React.FC = () => (
     <div className="bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border-2 border-slate-200/50 p-8 md:p-10">
-        <h2 className="text-3xl font-bold mb-6 bg-gradient-to-r from-red-600 to-rose-600 bg-clip-text text-transparent">Terms of Use</h2>
+        <h1 className="text-3xl font-bold mb-6 bg-gradient-to-r from-red-600 to-rose-600 bg-clip-text text-transparent">Terms of Use</h1>
         <div className="space-y-6 text-slate-700 leading-relaxed">
             {TERMS_SECTIONS.map((s) => (
                 <section key={s.title}>

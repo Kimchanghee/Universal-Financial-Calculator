@@ -43,7 +43,7 @@ const SimpleInterestCalculator: React.FC = () => {
 
     return (
         <div>
-            <h2 className="text-3xl font-bold mb-6 text-slate-800">{t('simpleInterestTitle')}</h2>
+            <h1 className="text-3xl font-bold mb-6 text-slate-800">{t('simpleInterestTitle')}</h1>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6">
                  <InputField id="principal" label={t('principal')} value={formatForDisplay(principal)} onChange={e => setPrincipal(parseForCalculation(e.target.value))} unit={currency.symbol} />
                 <InputField id="rate" label={t('annualRate')} value={rate} onChange={e => setRate(parseForCalculation(e.target.value))} unit="%" />

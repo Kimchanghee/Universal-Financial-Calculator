@@ -56,7 +56,7 @@ const SavingsGoalCalculator: React.FC = () => {
 
     return (
         <div>
-            <h2 className="text-3xl font-bold mb-6 text-slate-800">{t('savingsGoalTitle')}</h2>
+            <h1 className="text-3xl font-bold mb-6 text-slate-800">{t('savingsGoalTitle')}</h1>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6">
                 <InputField id="target" label={t('savingsGoal')} value={formatForDisplay(target)} onChange={e => setTarget(parseForCalculation(e.target.value))} unit={currency.symbol} />
                 <InputField id="principal" label={t('initialDeposit')} value={formatForDisplay(principal)} onChange={e => setPrincipal(parseForCalculation(e.target.value))} unit={currency.symbol} />

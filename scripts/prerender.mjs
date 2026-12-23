@@ -7,7 +7,7 @@ import path from 'node:path';
 const root = path.resolve(import.meta.dirname, '..');
 const dist = path.join(root, 'dist');
 const SITE = 'https://finoracalc.tech';
-const DATE = process.env.PRERENDER_DATE || '2026-10-13';
+const DATE = process.env.PRERENDER_DATE || '2026-12-24';
 const en = JSON.parse(fs.readFileSync(path.join(root, 'public/locales/en.json'), 'utf8'));
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 
@@ -151,7 +151,13 @@ const crumb = (url, name) => ({ '@type': 'BreadcrumbList', itemListElement: [{ '
 const faqHtml = faq => `<section id="faq"><h2>FAQ</h2>${faq.map(([q, a]) => `<details open><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>`;
 const table = rows => `<table><tbody>${rows.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table>`;
 
-function page({ url, title, desc, bodyHtml, graph, noindex = false }) {
+const GUIDE_FOR = { 'compound-interest': ['compound-interest-formula', 'Compound interest formula'], 'simple-interest': ['compound-interest-formula', 'Compound interest formula'], 'savings-goal': ['savings-goal-planning', 'Savings goal formula'], roi: ['roi-formula', 'ROI formula'], loan: ['loan-payment-formula', 'Loan payment formula'], retirement: ['retirement-savings-goal', 'Retirement savings goal'], inflation: ['inflation-purchasing-power', 'Inflation and purchasing power'], tip: ['tip-and-split', 'Tip and bill splitting'], 'break-even': ['break-even-units', 'Break-even point formula'] };
+const GUIDE_LIST = [...new Map(Object.values(GUIDE_FOR)).entries()];
+const NOTES_CSS = '<style>#root{min-height:100vh}#calc-notes{max-width:60rem;margin:0 auto;padding:0 1.5rem 3rem;color:#334155;line-height:1.7}#calc-notes h2{font-size:1.3rem;font-weight:700;color:#0f172a;margin:1.8rem 0 .6rem}#calc-notes p,#calc-notes ul{margin:0 0 .8rem}#calc-notes ul{list-style:disc;padding-left:1.3rem}#calc-notes a{color:#b91c1c;text-decoration:underline}#calc-notes table{border-collapse:collapse;width:100%;max-width:34rem}#calc-notes th,#calc-notes td{border:1px solid #cbd5e1;padding:.45rem .7rem;text-align:left;font-weight:400}#calc-notes td{font-weight:600}#calc-notes summary{font-weight:600;cursor:pointer}#calc-notes details{margin-bottom:.6rem}</style>';
+
+// notesHtml stays outside #root: React replaces everything inside #root, and the explanation (and the FAQ that the
+// FAQPage markup describes) has to remain on the page after that.
+function page({ url, title, desc, bodyHtml, notesHtml = '', graph, noindex = false }) {
   let h = template;
   const set = (re, val) => { if (!re.test(h)) throw new Error('template pattern missing: ' + re); h = h.replace(re, () => val); };
   set(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`);
@@ -169,7 +175,7 @@ function page({ url, title, desc, bodyHtml, graph, noindex = false }) {
   set(/<meta\s+name="twitter:title"[\s\S]*?\/>/, `<meta name="twitter:title" content="${esc(title)}" />`);
   set(/<meta\s+name="twitter:description"[\s\S]*?\/>/, `<meta name="twitter:description" content="${esc(desc)}" />`);
   set(/<script type="application\/ld\+json" id="structured-data">[\s\S]*?<\/script>/, jsonLd({ '@context': 'https://schema.org', '@graph': graph }));
-  set(/<div id="root"><\/div>/, `<div id="root"><header><a href="/"><strong>Finora</strong></a>${NAV}</header><main>${bodyHtml}</main>${FOOT}</div>`);
+  set(/<div id="root"><\/div>/, `<div id="root"><header><a href="/"><strong>Finora</strong></a>${NAV}</header><main>${bodyHtml}</main>${FOOT}</div>${notesHtml ? `${NOTES_CSS}<section id="calc-notes" aria-label="How this calculator works">${notesHtml}</section>` : ''}`);
   return h;
 }
 const write = (rel, html) => { const f = path.join(dist, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, html); };
@@ -180,13 +186,15 @@ function lens(url, title, desc) { checks.push([url, [...title].length, [...desc]
 for (const c of CALCS) {
   const url = `${SITE}/${c.slug}/`;
   lens(url, c.title, c.desc);
-  const body = `<h1>${esc(c.h1)}</h1><p>${esc(c.answer)}</p>
+  const [guide, guideName] = GUIDE_FOR[c.slug];
+  const body = `<h1>${esc(c.h1)}</h1><p>${esc(c.answer)}</p>`;
+  const notes = `<p><strong>Short answer:</strong> ${esc(c.answer)} Full explanation: <a href="/guides/${guide}">${esc(guideName)}</a>.</p>
 <section><h2>Worked example</h2>${table([...c.inputs, ...c.results])}</section>
 <section><h2>How it is calculated</h2>${c.method.map(m => `<p>${esc(m)}</p>`).join('')}</section>
 <section><h2>Assumptions and limits</h2><ul>${c.limits.map(m => `<li>${esc(m)}</li>`).join('')}</ul><p>Educational estimate only; not financial, tax, legal or investment advice.</p></section>
 ${faqHtml(c.faq)}
 <section><h2>Other calculators</h2>${NAV}</section>`;
-  write(`${c.slug}/index.html`, page({ url, title: c.title, desc: c.desc, bodyHtml: body, graph: [ORG, WEBSITE, { '@type': 'WebApplication', '@id': url + '#app', name: c.h1, url, applicationCategory: 'FinanceApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', description: c.desc, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@id': ORG['@id'] }, dateModified: DATE }, faqLd(url, c.faq), crumb(url, c.h1)] }));
+  write(`${c.slug}/index.html`, page({ url, title: c.title, desc: c.desc, bodyHtml: body, notesHtml: notes, graph: [ORG, WEBSITE, { '@type': 'WebApplication', '@id': url + '#app', name: c.h1, url, applicationCategory: 'FinanceApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', description: c.desc, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@id': ORG['@id'] }, dateModified: DATE }, faqLd(url, c.faq), crumb(url, c.h1)] }));
 }
 
 // ---------- home ----------
@@ -195,11 +203,11 @@ ${faqHtml(c.faq)}
   const title = 'Finora: Free Financial Calculators for Loans and Savings';
   const desc = 'Nine free financial calculators with documented formulas: compound and simple interest, savings goal, ROI, loan, retirement, inflation, tip and break-even.';
   lens(url, title, desc);
-  const body = `<h1>Finora Financial Calculators</h1><p>Finora offers nine free calculators for everyday money decisions. Each one shows its formula, a worked example and its limits, and runs entirely in your browser.</p>
-<section><h2>Choose a calculator</h2><ul>${CALCS.map(c => `<li><a href="/${c.slug}/"><strong>${esc(c.name)}</strong></a>: ${esc(c.answer)}</li>`).join('')}</ul></section>
-<section><h2>Guides</h2><ul><li><a href="/guides/compound-interest-formula">Compound interest formula</a></li><li><a href="/guides/roi-formula">ROI formula</a></li><li><a href="/guides/loan-payment-formula">Loan payment formula</a></li><li><a href="/guides/retirement-savings-goal">Retirement savings goal</a></li><li><a href="/guides/inflation-purchasing-power">Inflation and purchasing power</a></li></ul></section>
+  const body = `<h1>Finora Financial Calculators</h1><p>Finora offers nine free calculators for everyday money decisions. Each one shows its formula, a worked example and its limits, and runs entirely in your browser.</p>`;
+  const notes = `<section><h2>Choose a calculator</h2><ul>${CALCS.map(c => `<li><a href="/${c.slug}/"><strong>${esc(c.name)}</strong></a>: ${esc(c.answer)}</li>`).join('')}</ul></section>
+<section><h2>Formula guides</h2><ul>${GUIDE_LIST.map(([g, name]) => `<li><a href="/guides/${g}">${esc(name)}</a></li>`).join('')}</ul><p><a href="/guides/">All formula guides</a></p></section>
 ${faqHtml(HOME_FAQ)}`;
-  write('index.html', page({ url, title, desc, bodyHtml: body, graph: [ORG, WEBSITE, faqLd(url, HOME_FAQ), { '@type': 'ItemList', '@id': url + '#calculators', name: 'Finora calculators', itemListElement: CALCS.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: `${SITE}/${c.slug}/` })) }] }));
+  write('index.html', page({ url, title, desc, bodyHtml: body, notesHtml: notes, graph: [ORG, WEBSITE, faqLd(url, HOME_FAQ), { '@type': 'ItemList', '@id': url + '#calculators', name: 'Finora calculators', itemListElement: CALCS.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: `${SITE}/${c.slug}/` })) }] }));
 }
 
 // ---------- trust pages ----------
@@ -238,7 +246,7 @@ for (const k of ['privacy', 'terms']) write(`${k}/index.html`, fs.readFileSync(p
 // Hosting uses html_handling auto-trailing-slash: guides/x.html is served (and canonical) at /guides/x, guides/index.html at /guides/.
 const guides = fs.readdirSync(path.join(root, 'public/guides')).filter(f => f.endsWith('.html')).map(f => `${SITE}/guides/${f === 'index.html' ? '' : f.slice(0, -5)}`);
 // Real last-changed dates; everything else falls back to DATE.
-const LASTMOD = { '/about/': '2026-11-17', '/privacy/': '2026-11-17', '/contact/': '2026-11-17', '/terms/': '2026-11-17', '/guides/': '2026-12-13', '/guides/savings-goal-planning': '2026-12-13', '/guides/tip-and-split': '2026-12-13', '/guides/break-even-units': '2026-12-13' };
+const LASTMOD = { '/about/': '2026-11-17', '/contact/': '2026-11-17', '/privacy/': '2026-12-04', '/terms/': '2026-12-04' };
 const urls = [`${SITE}/`, ...CALCS.map(c => `${SITE}/${c.slug}/`), `${SITE}/about/`, `${SITE}/privacy/`, `${SITE}/contact/`, `${SITE}/terms/`, ...guides];
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u, i) => `  <url><loc>${u}</loc><lastmod>${LASTMOD[u.slice(SITE.length)] || DATE}</lastmod><priority>${i === 0 ? '1.0' : /\/guides\/./.test(u) ? '0.6' : '0.8'}</priority></url>`).join('\n')}\n</urlset>\n`);
 

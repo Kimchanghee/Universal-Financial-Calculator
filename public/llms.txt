@@ -15,12 +15,12 @@
 - [Tip calculator](https://finoracalc.tech/tip/): tip, total and per-person amount
 - [Break-even calculator](https://finoracalc.tech/break-even/): break-even units and revenue
 - [About](https://finoracalc.tech/about/), [Privacy](https://finoracalc.tech/privacy/), [Contact](https://finoracalc.tech/contact/)
-- Guides: [compound interest formula](https://finoracalc.tech/guides/compound-interest-formula), [ROI formula](https://finoracalc.tech/guides/roi-formula), [loan payment formula](https://finoracalc.tech/guides/loan-payment-formula), [retirement savings goal](https://finoracalc.tech/guides/retirement-savings-goal), [inflation and purchasing power](https://finoracalc.tech/guides/inflation-purchasing-power)
+- Guides: [compound interest formula](https://finoracalc.tech/guides/compound-interest-formula), [ROI formula](https://finoracalc.tech/guides/roi-formula), [loan payment formula](https://finoracalc.tech/guides/loan-payment-formula), [retirement savings goal](https://finoracalc.tech/guides/retirement-savings-goal), [inflation and purchasing power](https://finoracalc.tech/guides/inflation-purchasing-power), [savings goal formula](https://finoracalc.tech/guides/savings-goal-planning), [tip and bill splitting](https://finoracalc.tech/guides/tip-and-split), [break-even point formula](https://finoracalc.tech/guides/break-even-units), [all guides](https://finoracalc.tech/guides/)
 
 ## Data policy
 
 - Source: standard financial arithmetic documented on each page; no external data feed is used, so results depend only on the user's inputs.
-- Refresh: formulas and explanations last reviewed 2026-10-13.
+- Refresh: formulas and explanations last reviewed 2026-12-24.
 - Privacy: calculations run in the browser; typed values are not sent to or stored by the site. Google Analytics measures page visits.
 - Advertising: pages can show one third-party display ad (Adsterra); it does not affect calculation results.
 - Languages: the interface supports 14 languages; the crawlable page content is in English.

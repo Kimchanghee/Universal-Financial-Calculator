@@ -6,9 +6,9 @@ const PrivacyPolicy: React.FC = () => {
 
     return (
         <div className="bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border-2 border-slate-200/50 p-8 md:p-10">
-            <h2 className="text-3xl font-bold mb-6 bg-gradient-to-r from-red-600 to-rose-600 bg-clip-text text-transparent">
+            <h1 className="text-3xl font-bold mb-6 bg-gradient-to-r from-red-600 to-rose-600 bg-clip-text text-transparent">
                 {t('privacyPolicyTitle')}
-            </h2>
+            </h1>
 
             <div className="space-y-6 text-slate-700 leading-relaxed">
                 <section>

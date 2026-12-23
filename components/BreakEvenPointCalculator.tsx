@@ -42,7 +42,7 @@ const BreakEvenPointCalculator: React.FC = () => {
 
     return (
         <div>
-            <h2 className="text-3xl font-bold mb-6 text-slate-800">{t('breakEvenTitle')}</h2>
+            <h1 className="text-3xl font-bold mb-6 text-slate-800">{t('breakEvenTitle')}</h1>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6">
                 <InputField id="fixedCosts" label={t('totalFixedCosts')} value={formatForDisplay(fixedCosts)} onChange={e => setFixedCosts(parseForCalculation(e.target.value))} unit={currency.symbol} />
                 <InputField id="variableCostPerUnit" label={t('variableCostPerUnit')} value={formatForDisplay(variableCostPerUnit)} onChange={e => setVariableCostPerUnit(parseForCalculation(e.target.value))} unit={currency.symbol} />

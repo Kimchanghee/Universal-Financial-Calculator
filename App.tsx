@@ -36,10 +36,16 @@ const CALCULATOR_BY_SLUG: Record<string, CalculatorType> = Object.entries(CALCUL
     (acc, [calculatorType, slug]) => {
         acc[slug] = calculatorType as CalculatorType;
         acc[calculatorType] = calculatorType as CalculatorType;
+        acc[slug.replace('-', '')] = calculatorType as CalculatorType; // e.g. ?calculator=breakeven
         return acc;
     },
     {} as Record<string, CalculatorType>,
 );
+
+// Every calculator and policy page is its own URL. Link to it (instead of swapping state in place) so the address,
+// head and explanation always match the tool on screen, and crawlers can follow the links after rendering.
+const localizedPath = (path: string, language: string): string =>
+    language === 'en' ? path : `${path}?lang=${language}`;
 
 const getInitialCalculator = (): CalculatorType => {
     if (typeof window === 'undefined') return CalculatorType.COMPOUND_INTEREST;
@@ -61,7 +67,7 @@ const getInitialPage = (): PageType => {
 
 const AppContent: React.FC = () => {
     const { t, setLanguage, language, isLoading } = useLocalization();
-    const [activeCalculator, setActiveCalculator] = useState<CalculatorType>(getInitialCalculator);
+    const [activeCalculator] = useState<CalculatorType>(getInitialCalculator);
     const [activePage, setActivePage] = useState<PageType>(getInitialPage);
 
     useEffect(() => {
@@ -70,9 +76,18 @@ const AppContent: React.FC = () => {
         document.documentElement.lang = language;
         const currentUrl = new URL(window.location.href);
         currentUrl.searchParams.delete('calculator');
-        currentUrl.searchParams.set('lang', language);
+        // English is the canonical URL without a parameter; remember the choice so the next page opens in it.
+        if (language === 'en') currentUrl.searchParams.delete('lang');
+        else currentUrl.searchParams.set('lang', language);
+        localStorage.setItem('finora-language', language);
         window.history.replaceState({}, '', `${currentUrl.pathname}${currentUrl.search}${currentUrl.hash}`);
     }, [language, activeCalculator]);
+
+    useEffect(() => {
+        // The English explanation below the tool is static HTML outside #root (see scripts/prerender.mjs).
+        const notes = document.getElementById('calc-notes');
+        if (notes) notes.hidden = language !== 'en' || activePage !== PageType.CALCULATORS;
+    }, [language, activePage]);
 
     const navItems = useMemo(() => [
         { key: CalculatorType.COMPOUND_INTEREST, label: t('compoundInterestTitle'), icon: '📈', color: 'from-emerald-500 to-teal-600' },
@@ -116,6 +131,9 @@ const AppContent: React.FC = () => {
             case PageType.CALCULATORS:
                 return (
                     <>
+                        {renderCalculator()}
+                        <SafeInlineSponsored />
+                        <div className="h-px bg-gradient-to-r from-transparent via-slate-300 to-transparent mt-8 mb-8"></div>
                         <div className="mb-8">
                             <h2 className="text-2xl font-bold text-slate-800 mb-6 flex items-center gap-3">
                                 <span className="text-3xl">🧮</span>
@@ -123,10 +141,11 @@ const AppContent: React.FC = () => {
                             </h2>
                             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
                                 {navItems.map(item => (
-                                    <button
+                                    <a
                                         key={item.key}
-                                        onClick={() => setActiveCalculator(item.key as CalculatorType)}
-                                        className={`group relative overflow-hidden rounded-2xl p-6 text-left transition-all duration-300 transform hover:scale-105 hover:shadow-2xl ${
+                                        href={localizedPath(`/${CALCULATOR_SLUGS[item.key]}/`, language)}
+                                        aria-current={activeCalculator === item.key ? 'page' : undefined}
+                                        className={`group relative block overflow-hidden rounded-2xl p-6 text-left transition-all duration-300 transform hover:scale-105 hover:shadow-2xl ${
                                             activeCalculator === item.key
                                                 ? 'bg-gradient-to-br shadow-xl ring-4 ring-red-500/50'
                                                 : 'bg-white shadow-md hover:shadow-xl'
@@ -147,13 +166,10 @@ const AppContent: React.FC = () => {
                                                 <div className="w-3 h-3 rounded-full bg-gradient-to-br from-red-500 to-rose-600 animate-pulse shadow-lg"></div>
                                             </div>
                                         )}
-                                    </button>
+                                    </a>
                                 ))}
                             </div>
                         </div>
-                        <div className="h-px bg-gradient-to-r from-transparent via-slate-300 to-transparent mb-8"></div>
-                        {renderCalculator()}
-                        <SafeInlineSponsored />
                     </>
                 );
             case PageType.ABOUT_US:
@@ -187,9 +203,9 @@ const AppContent: React.FC = () => {
                                 <div className="w-10 h-10 bg-gradient-to-br from-red-500 to-rose-600 rounded-xl flex items-center justify-center shadow-lg">
                                     <span className="text-2xl">📈</span>
                                 </div>
-                                <h1 className="text-3xl font-extrabold bg-gradient-to-r from-red-600 via-rose-600 to-pink-600 bg-clip-text text-transparent">
+                                <a href={localizedPath('/', language)} className="site-name text-3xl font-extrabold bg-gradient-to-r from-red-600 via-rose-600 to-pink-600 bg-clip-text text-transparent">
                                     {t('appTitle')}
-                                </h1>
+                                </a>
                             </div>
                             <div className="relative">
                                 <select
@@ -219,40 +235,40 @@ const AppContent: React.FC = () => {
                     <footer className="px-6 py-10 text-center">
                         <nav className="mt-6 mb-4">
                             <div className="flex flex-wrap justify-center gap-4 text-sm">
-                                <button
-                                    onClick={() => setActivePage(PageType.CALCULATORS)}
+                                <a
+                                    href={localizedPath('/', language)}
                                     className={`hover:text-red-600 transition-colors ${activePage === PageType.CALCULATORS ? 'text-red-600 font-semibold' : 'text-slate-600'}`}
                                 >
                                     {t('navCalculators')}
-                                </button>
+                                </a>
                                 <span className="text-slate-300">|</span>
-                                <button
-                                    onClick={() => setActivePage(PageType.ABOUT_US)}
+                                <a
+                                    href={localizedPath('/about/', language)}
                                     className={`hover:text-red-600 transition-colors ${activePage === PageType.ABOUT_US ? 'text-red-600 font-semibold' : 'text-slate-600'}`}
                                 >
                                     {t('navAboutUs')}
-                                </button>
+                                </a>
                                 <span className="text-slate-300">|</span>
-                                <button
-                                    onClick={() => setActivePage(PageType.PRIVACY_POLICY)}
+                                <a
+                                    href={localizedPath('/privacy/', language)}
                                     className={`hover:text-red-600 transition-colors ${activePage === PageType.PRIVACY_POLICY ? 'text-red-600 font-semibold' : 'text-slate-600'}`}
                                 >
                                     {t('navPrivacyPolicy')}
-                                </button>
+                                </a>
                                 <span className="text-slate-300">|</span>
-                                <button
-                                    onClick={() => setActivePage(PageType.CONTACT_US)}
+                                <a
+                                    href={localizedPath('/contact/', language)}
                                     className={`hover:text-red-600 transition-colors ${activePage === PageType.CONTACT_US ? 'text-red-600 font-semibold' : 'text-slate-600'}`}
                                 >
                                     {t('navContactUs')}
-                                </button>
+                                </a>
                                 <span className="text-slate-300">|</span>
-                                <button
-                                    onClick={() => setActivePage(PageType.TERMS_OF_USE)}
+                                <a
+                                    href={localizedPath('/terms/', language)}
                                     className={`hover:text-red-600 transition-colors ${activePage === PageType.TERMS_OF_USE ? 'text-red-600 font-semibold' : 'text-slate-600'}`}
                                 >
                                     Terms
-                                </button>
+                                </a>
                                 <span className="text-slate-300">|</span>
                                 <button
                                     onClick={() => setActivePage(PageType.FAQ)}

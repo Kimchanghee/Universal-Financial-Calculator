@@ -13,7 +13,7 @@ interface LocalizationContextType {
 const LocalizationContext = createContext<LocalizationContextType | undefined>(undefined);
 
 const getInitialLanguage = (): string => {
-    if (typeof window === 'undefined') return 'ko';
+    if (typeof window === 'undefined') return 'en';
     
     // Check URL parameter first
     const urlParams = new URLSearchParams(window.location.search);
@@ -30,7 +30,7 @@ const getInitialLanguage = (): string => {
     
     // Use browser language
     const browserLang = navigator.language.split('-')[0];
-    return SUPPORTED_LANGUAGES.some(lang => lang.code === browserLang) ? browserLang : 'ko';
+    return SUPPORTED_LANGUAGES.some(lang => lang.code === browserLang) ? browserLang : 'en';
 };
 
 export const LocalizationProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
