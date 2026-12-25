@@ -1,14 +1,14 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>ROI formula: cost, gain and the percentage in between | Finora</title>
-<meta name="description" content="Return on investment with three worked examples, the difference between ROI and annualised return, and why fees change the answer more than people expect."/>
+<title>ROI Formula: How to Calculate Return on Investment (With Examples)</title>
+<meta name="description" content="Learn the ROI formula with four worked examples: stocks, property, marketing and a business. Includes annualized ROI, CAGR, ROI vs ROAS and common mistakes."/>
 <meta name="robots" content="index, follow, max-image-preview:large"/>
 <meta name="google-adsense-account" content="ca-pub-4490818204529253"/>
 <link rel="canonical" href="https://finoracalc.tech/guides/roi-formula"/>
-<meta property="og:type" content="article"/><meta property="og:title" content="ROI formula: cost, gain and the percentage in between"/>
-<meta property="og:description" content="Return on investment with three worked examples, the difference between ROI and annualised return, and why fees change the answer more than people expect."/>
+<meta property="og:type" content="article"/><meta property="og:title" content="ROI Formula: How to Calculate Return on Investment (With Examples)"/>
+<meta property="og:description" content="Learn the ROI formula with four worked examples: stocks, property, marketing and a business. Includes annualized ROI, CAGR, ROI vs ROAS and common mistakes."/>
 <meta property="og:url" content="https://finoracalc.tech/guides/roi-formula"/><meta property="og:site_name" content="Finora"/>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ROI formula: cost, gain and the percentage in between", "description": "Return on investment with three worked examples, the difference between ROI and annualised return, and why fees change the answer more than people expect.", "inLanguage": "en", "author": {"@type": "Organization", "name": "Finora"}, "publisher": {"@type": "Organization", "name": "Finora"}, "datePublished": "2026-12-09", "dateModified": "2026-12-09", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://finoracalc.tech/guides/roi-formula"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ROI formula: cost, gain and the percentage in between", "description": "Learn the ROI formula with four worked examples: stocks, property, marketing and a business. Includes annualized ROI, CAGR, ROI vs ROAS and common mistakes.", "inLanguage": "en", "author": {"@type": "Organization", "name": "Finora"}, "publisher": {"@type": "Organization", "name": "Finora"}, "datePublished": "2026-12-09", "dateModified": "2026-12-25", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://finoracalc.tech/guides/roi-formula"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Finora calculators", "item": "https://finoracalc.tech/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://finoracalc.tech/guides/"}, {"@type": "ListItem", "position": 3, "name": "ROI formula: cost, gain and the percentage in between", "item": "https://finoracalc.tech/guides/roi-formula"}]}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4490818204529253" crossorigin="anonymous"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-N3BTEH4BPG"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-N3BTEH4BPG");document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[data-affiliate-link]"):null;if(!a||typeof gtag!=="function")return;var h="";try{h=new URL(a.href).host;}catch(err){}gtag("event","affiliate_click",{merchant:h.indexOf("amazon")>=0?"amazon":h,placement:a.getAttribute("data-placement")||"guide",destination_host:h,page_path:location.pathname});},{capture:true});</script>
@@ -45,18 +45,40 @@ body{margin:0;background:#fff;color:#111827;font-family:system-ui,-apple-system,
 .fg .fg-picks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .fg .fg-picks a{display:block;padding:.55rem .8rem;border:1px solid #fecaca;border-radius:8px;text-decoration:none;font-weight:600}
 </style>
-</head><body>
+<meta property="og:image" content="https://finoracalc.tech/og-image.png"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta name="twitter:card" content="summary_large_image"/><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "@id": "https://finoracalc.tech/guides/roi-formula#faq", "mainEntity": [{"@type": "Question", "name": "What is the ROI formula in simple terms?", "acceptedAnswer": {"@type": "Answer", "text": "ROI is what you gained divided by what you paid, times 100. If you pay $200 and get back $250, the gain is $50 and the ROI is $50 ÷ $200 × 100 = 25%."}}, {"@type": "Question", "name": "How do you calculate ROI percentage?", "acceptedAnswer": {"@type": "Answer", "text": "Subtract the total cost from the final value, divide the result by the total cost, and multiply by 100. For $10,000 that becomes $12,500, that is $2,500 ÷ $10,000 × 100 = 25%."}}, {"@type": "Question", "name": "What is the difference between ROI and annualized ROI?", "acceptedAnswer": {"@type": "Answer", "text": "ROI is the total return over the whole holding period, whatever its length. Annualized ROI converts it to a yearly rate with (1 + ROI)^(1/years) − 1, so a 25% ROI over three years is about 7.7% a year."}}, {"@type": "Question", "name": "Is ROI the same as ROAS?", "acceptedAnswer": {"@type": "Answer", "text": "No. ROAS is revenue divided by ad spend, while ROI is net profit divided by all costs. A campaign can return $5 of sales per $1 of ads and still have a low or negative ROI once product costs are counted."}}, {"@type": "Question", "name": "What is a good ROI?", "acceptedAnswer": {"@type": "Answer", "text": "There is no single good number. Compare the annualized ROI with what the same money could earn elsewhere at similar risk over the same period, such as a savings account or a broad index fund, and check that it is still positive after inflation, fees and tax."}}, {"@type": "Question", "name": "Can ROI be negative?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, when the final value is below the investment. A −20% ROI means you got back 80% of what you put in."}}, {"@type": "Question", "name": "Should I use ROI or IRR?", "acceptedAnswer": {"@type": "Answer", "text": "Simple ROI for a single start and end value; IRR when money moves in or out during the holding period, because IRR accounts for timing."}}]}</script><style id="fg-answer">.fg .answer{border-left:4px solid #b91c1c;background:#fff7f7;padding:.8rem 1rem;margin:0 0 1.2rem}.fg .answer p{margin:0}.fg code{overflow-wrap:anywhere}</style><script src="/meta-pixel.js" defer></script></head><body>
 <div class="fg">
 <nav class="top"><a href="/">Finora</a> › <a href="/guides/">Guides</a> › ROI formula: cost, gain and the percentage in between</nav>
 <h1>ROI formula: cost, gain and the percentage in between</h1>
-<p class="meta">Updated 2026-12-09 · Finora</p>
-<a class="cta" href="/?calculator=roi&lang=en">Open the calculator →</a>
+<p class="meta">Updated 2026-12-25 · Finora</p>
+<div class="answer"><p><strong>Short answer:</strong> The ROI formula is ROI = (final value − initial investment) ÷ initial investment × 100. For example, $10,000 that becomes $12,500 is a net profit of $2,500 and a return on investment of 25%.</p></div>
+<a class="cta" href="/roi/">Open the calculator →</a>
 <p>Return on investment answers a single question: for every unit of money put at risk, how much came back? The formula is three lines long, and almost every argument about it comes from two things it does not say — how long the money was tied up, and what it cost to get it back.</p>
 
 <h2>The formula</h2>
 <pre><code>ROI = (final value − initial investment) / initial investment × 100
 net profit = final value − initial investment</code></pre>
 <p>A positive ROI means the final value is above the cost; a negative ROI means the investment lost value. Both are expressed as a percentage of the amount invested, which is what makes investments of different sizes comparable.</p>
+
+<p>The same formula is often written with net profit on top. The two versions always give the same answer:</p>
+<pre><code>ROI = net profit / cost of investment × 100</code></pre>
+<ul>
+<li><strong>Final value</strong> is everything you got back: sale proceeds after selling costs, plus any dividends, rent or other income received.</li>
+<li><strong>Initial investment</strong> (the cost) is everything you paid to get in: the price plus purchase fees, taxes and setup costs.</li>
+<li><strong>Net profit</strong> is the first minus the second. It is an amount of money; ROI is that amount as a percentage of the cost.</li>
+</ul>
+<p>To calculate ROI by hand: add up the full cost, add up everything returned, subtract, divide by the cost, then multiply by 100. The <a href="/roi/">ROI calculator</a> does the last three steps for you.</p>
+
+<h2>ROI formulas at a glance</h2>
+<table>
+<thead><tr><th>You want</th><th>Formula</th><th>$10,000 → $12,500 over 3 years</th></tr></thead>
+<tbody>
+<tr><td>Net profit</td><td>final value − cost</td><td>$2,500</td></tr>
+<tr><td>ROI</td><td>net profit ÷ cost × 100</td><td>25%</td></tr>
+<tr><td>Annualized ROI</td><td>((1 + ROI)<sup>1/years</sup> − 1) × 100</td><td>7.72% a year</td></tr>
+<tr><td>CAGR</td><td>((final ÷ initial)<sup>1/years</sup> − 1) × 100</td><td>7.72% a year</td></tr>
+<tr><td>Final value for a target ROI</td><td>cost × (1 + ROI)</td><td>$12,500 for 25%</td></tr>
+</tbody></table>
+<p>In the annualized formula, write ROI as a decimal: 25% is 0.25.</p>
 
 <h2>Worked example</h2>
 <table>
@@ -68,17 +90,96 @@ net profit = final value − initial investment</code></pre>
 </tbody></table>
 <p>With $150 of purchase fees and $180 of selling costs, the effective cost is $10,150 and the proceeds $12,320: net profit $2,170, ROI 21.4%. Fees of 3.3% of the capital reduced the return by 3.6 percentage points — more than their own size, because they hit both ends.</p>
 
+<h2>Four ROI examples, step by step</h2>
+<p>The prices, fees and tax rates below are made-up inputs chosen to show the method. Replace them with your own.</p>
+
+<h3>Example 1: stocks with dividends</h3>
+<p>You buy 100 shares at $50 and pay a $5 commission. Two years later you sell at $58, pay another $5, and have collected $120 of dividends.</p>
+<ol>
+<li>Cost: 100 × $50 + $5 = $5,005</li>
+<li>Returned: 100 × $58 − $5 + $120 = $5,915</li>
+<li>Net profit: $5,915 − $5,005 = $910</li>
+<li>ROI: $910 ÷ $5,005 × 100 = <strong>18.2%</strong>, or about 8.7% a year</li>
+</ol>
+<p>Leave out the dividends and the ROI drops to 15.8%, so a price-only calculation understates this holding.</p>
+
+<h3>Example 2: property with acquisition tax and agent fees</h3>
+<p>You buy a property for $300,000 in cash and sell it three years later for $345,000. Acquisition tax is $3,300, the agent fee is $1,200 when buying and $1,380 when selling.</p>
+<ol>
+<li>Cost: $300,000 + $3,300 + $1,200 = $304,500</li>
+<li>Returned: $345,000 − $1,380 = $343,620</li>
+<li>Net profit: $343,620 − $304,500 = $39,120</li>
+<li>ROI: $39,120 ÷ $304,500 × 100 = <strong>12.8%</strong>, or about 4.1% a year</li>
+</ol>
+<p>On prices alone the answer would be 15%. Add rent to the returned side, and repairs, insurance and holding taxes to the cost side, if they apply. Tax on the gain is not included here.</p>
+
+<h3>Example 3: a marketing campaign</h3>
+<p>A store spends $4,000 on ads and $1,000 on creative work. The campaign brings in $20,000 of sales at a 40% gross margin.</p>
+<ol>
+<li>Cost: $4,000 + $1,000 = $5,000</li>
+<li>Gross profit from the sales: $20,000 × 40% = $8,000</li>
+<li>Net profit: $8,000 − $5,000 = $3,000</li>
+<li>ROI: $3,000 ÷ $5,000 × 100 = <strong>60%</strong></li>
+</ol>
+<p>Using revenue instead of gross profit would give 300%, which ignores the $12,000 the goods cost. If you do not know your margin yet, work it out with the <a href="/guides/break-even-units">break-even units guide</a>.</p>
+
+<h3>Example 4: investing in a small business</h3>
+<p>You put $50,000 into equipment. It adds $14,000 of net cash profit a year for five years, and you then sell it for $5,000.</p>
+<ol>
+<li>Cost: $50,000</li>
+<li>Returned: 5 × $14,000 + $5,000 = $75,000</li>
+<li>Net profit: $75,000 − $50,000 = $25,000</li>
+<li>ROI: $25,000 ÷ $50,000 × 100 = <strong>50%</strong>, or about 8.4% a year</li>
+</ol>
+<p>The money comes back in yearly pieces rather than all at the end, so the annualized figure understates this one. The IRR, assuming each $14,000 arrives at the end of its year, is about 14.5%.</p>
+
+<h3>The four examples side by side</h3>
+<table>
+<thead><tr><th>Investment</th><th>Cost</th><th>Returned</th><th>Net profit</th><th>ROI</th><th>Held</th><th>Annualized</th></tr></thead>
+<tbody>
+<tr><td>Stocks</td><td>$5,005</td><td>$5,915</td><td>$910</td><td>18.2%</td><td>2 years</td><td>8.7%</td></tr>
+<tr><td>Property</td><td>$304,500</td><td>$343,620</td><td>$39,120</td><td>12.8%</td><td>3 years</td><td>4.1%</td></tr>
+<tr><td>Marketing</td><td>$5,000</td><td>$8,000</td><td>$3,000</td><td>60%</td><td>One campaign</td><td>Not useful</td></tr>
+<tr><td>Business</td><td>$50,000</td><td>$75,000</td><td>$25,000</td><td>50%</td><td>5 years</td><td>8.4%</td></tr>
+</tbody></table>
+<p>The property made the most money and has the lowest ROI. The business has nearly three times the ROI of the stocks, yet a slightly lower annualized return.</p>
+
+<h2>Annualized ROI and CAGR</h2>
+<p>Annualized ROI turns a total return into the steady yearly rate that would produce it. CAGR (compound annual growth rate) is the same calculation written with start and end values, so the two match when both use the same costs and the money goes in once and comes out once.</p>
+<pre><code>annualized ROI = (1 + ROI)^(1 / years) − 1
+CAGR = (final value / initial value)^(1 / years) − 1</code></pre>
+<p>Do not divide the total by the number of years. A 25% ROI over three years is 7.72% a year, not 8.33%, because each year's gain also earns a return. The <a href="/guides/compound-interest-formula">compound interest formula</a> guide shows the same effect in the other direction.</p>
+<p>For periods shorter than a year, treat the annualized number with care. It assumes you could repeat the result again and again, which a single good quarter does not show.</p>
+
+<h2>ROI vs ROAS, ROE and IRR</h2>
+<ul>
+<li><strong>ROAS</strong> (return on ad spend) is revenue ÷ ad spend. In Example 3 it is $20,000 ÷ $4,000 = 5, usually written 5:1 or 500%. ROI for the same campaign is 60%, because it uses profit and counts every cost. A campaign can have a high ROAS and still lose money.</li>
+<li><strong>ROE</strong> (return on equity) compares profit to shareholders' equity in a business; ROI compares gain to the capital invested in a specific investment. For a company, ROE is a financing-and-performance measure; ROI is a project measure.</li>
+<li><strong>IRR</strong> (internal rate of return) accounts for when each payment happens, which simple ROI does not.</li>
+</ul>
+
+<h2>Common ROI mistakes</h2>
+<ul>
+<li><strong>Leaving out costs.</strong> Commissions, taxes, agent fees, shipping and your own setup spending all belong in the calculation. In Example 2 they take the ROI from 15% to 12.8%.</li>
+<li><strong>Ignoring the holding period.</strong> Two investments with the same ROI are not equal if one took five years longer.</li>
+<li><strong>Mixing total and annualized figures.</strong> Compare total with total or yearly with yearly, never one with the other.</li>
+<li><strong>Using revenue as profit.</strong> Sales are not a return until the cost of the goods is taken out.</li>
+<li><strong>Dividing by the final value.</strong> The denominator is what you paid. $2,500 ÷ $12,500 gives 20%, which is a margin on the sale, not ROI.</li>
+</ul>
+
 <h2>What ROI ignores</h2>
 <ul>
-<li><strong>Time.</strong> 25% in three months and 25% in three years are not the same investment. Annualise before comparing: (1 + ROI)<sup>1/years</sup> − 1 gives 144% a year and 7.7% a year respectively.</li>
+<li><strong>Time.</strong> 25% in three months and 25% in three years are not the same investment. Annualize before comparing: (1 + ROI)<sup>1/years</sup> − 1 gives 144% a year and 7.7% a year respectively.</li>
 <li><strong>Risk.</strong> A return that required surviving a 50% drawdown is not equivalent to one that never went below its starting value.</li>
 <li><strong>Cash flows during the holding period.</strong> If dividends, rent or additional contributions arrived along the way, simple ROI misstates the result. Use IRR or money-weighted return for those.</li>
 <li><strong>Opportunity cost.</strong> The same $10,000 could have earned a risk-free rate; ROI does not subtract it.</li>
+<li><strong>Inflation.</strong> A 25% ROI over five years is worth less in real terms. The <a href="/guides/inflation-purchasing-power">inflation and purchasing power</a> guide shows how to adjust it.</li>
+<li><strong>Tax on the gain.</strong> ROI is usually quoted before tax. Tax-adjusted ROI needs after-tax proceeds and the tax cost of the gain, which vary by jurisdiction and holding period.</li>
 </ul>
 
 <h2>Three comparisons that look identical and are not</h2>
 <table>
-<thead><tr><th>Case</th><th>Invested</th><th>Returned</th><th>ROI</th><th>Held</th><th>Annualised</th></tr></thead>
+<thead><tr><th>Case</th><th>Invested</th><th>Returned</th><th>ROI</th><th>Held</th><th>Annualized</th></tr></thead>
 <tbody>
 <tr><td>A</td><td>$10,000</td><td>$12,500</td><td>25%</td><td>3 months</td><td>144.1%</td></tr>
 <tr><td>B</td><td>$10,000</td><td>$12,500</td><td>25%</td><td>1 year</td><td>25.0%</td></tr>
@@ -110,15 +211,23 @@ net profit = final value − initial investment</code></pre>
 </ol>
 
 <h2>FAQ</h2>
-<h3>Is ROI the same as return on equity?</h3>
-<p>No. ROE compares profit to shareholders' equity in a business; ROI compares gain to the capital invested in a specific investment. For a company, ROE is a financing-and-performance measure; ROI is a project measure.</p>
+<h3>What is the ROI formula in simple terms?</h3>
+<p>ROI is what you gained divided by what you paid, times 100. If you pay $200 and get back $250, the gain is $50 and the ROI is $50 ÷ $200 × 100 = 25%.</p>
+<h3>How do you calculate ROI percentage?</h3>
+<p>Subtract the total cost from the final value, divide the result by the total cost, and multiply by 100. For $10,000 that becomes $12,500, that is $2,500 ÷ $10,000 × 100 = 25%.</p>
+<h3>What is the difference between ROI and annualized ROI?</h3>
+<p>ROI is the total return over the whole holding period, whatever its length. Annualized ROI converts it to a yearly rate with (1 + ROI)^(1/years) − 1, so a 25% ROI over three years is about 7.7% a year.</p>
+<h3>Is ROI the same as ROAS?</h3>
+<p>No. ROAS is revenue divided by ad spend, while ROI is net profit divided by all costs. A campaign can return $5 of sales per $1 of ads and still have a low or negative ROI once product costs are counted.</p>
+<h3>What is a good ROI?</h3>
+<p>There is no single good number. Compare the annualized ROI with what the same money could earn elsewhere at similar risk over the same period, such as a savings account or a broad index fund, and check that it is still positive after inflation, fees and tax.</p>
 <h3>Can ROI be negative?</h3>
 <p>Yes, when the final value is below the investment. A −20% ROI means you got back 80% of what you put in.</p>
 <h3>Should I use ROI or IRR?</h3>
 <p>Simple ROI for a single start and end value; IRR when money moves in or out during the holding period, because IRR accounts for timing.</p>
-<h3>Does ROI include tax?</h3>
-<p>Usually not. Tax-adjusted ROI needs after-tax proceeds and the tax cost of the gain, which vary by jurisdiction and holding period.</p>
-<p>Enter your own cost and final value in the <a href="/?calculator=roi&amp;lang=en">ROI calculator</a> to get the percentage and the net profit together.</p>
+
+<h2>Calculate your own ROI</h2>
+<p>Enter your own cost and final value in the <a href="/roi/">ROI calculator</a> to get the percentage and the net profit together. For the formulas behind the other calculators, see <a href="/guides/">all formula guides</a>.</p>
 
 <nav class="rel"><h2>Related guides</h2><ul><li><a href="/guides/compound-interest-formula">Compound interest formula with a growth chart</a></li><li><a href="/guides/loan-payment-formula">Loan payment formula: the monthly payment, and what it hides</a></li><li><a href="/guides/inflation-purchasing-power">Inflation and purchasing power over time</a></li><li><a href="/guides/retirement-savings-goal">Retirement savings goal: how much you need and how much to save</a></li><li><a href="/guides/savings-goal-planning">Savings goal formula: monthly amount, deadline and reality</a></li></ul>
 <p><a href="/guides/">All formula guides</a> · <a href="/">All calculators</a></p></nav>
